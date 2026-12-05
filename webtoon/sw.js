@@ -1,10 +1,10 @@
 // 웹툰 체크: 인터넷이 될 땐 항상 새 버전, 안 될 땐 저장해 둔 버전으로 열기
-const C='webtoon-v1';
+const C='webtoon-v2';
 const scope=new URL(self.registration.scope);
 const norm=u=>{const x=new URL(u);x.search='';x.hash='';if(x.pathname.endsWith('/index.html'))x.pathname=x.pathname.slice(0,-10);return x.href};
 self.addEventListener('install',e=>{
   self.skipWaiting();
-  const urls=[norm(scope.href),...['manifest.json','icon-180.png','icon-192.png','icon-512.png'].map(p=>new URL(p,scope).href)];
+  const urls=[norm(scope.href),...['manifest.json','icon2-180.png','icon2-192.png','icon2-512.png'].map(p=>new URL(p,scope).href)];
   e.waitUntil(caches.open(C).then(c=>Promise.all(urls.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).catch(()=>{}));
 });
 self.addEventListener('activate',e=>e.waitUntil(
