@@ -16,8 +16,9 @@
 <title>웹툰 체크</title>
 <style>
 :root{
-  --bg:#000;--txt:#f2f2f6;--txt2:rgba(235,235,245,.55);--txt3:rgba(235,235,245,.3);--line:rgba(255,255,255,.1);
-  --fill:#1c1c1e;--fill2:#2c2c2e;--fill3:#3a3a3c;--red:#eb485f;--danger:#ff453a;
+  --bg:#000;--card:#1c1c1e;--sep:#38383b;--txt:#eeeef2;
+  --txt2:rgba(235,235,245,.6);--txt3:rgba(235,235,245,.32);--fill:#2c2c2e;--fill2:#3a3a3c;
+  --red:#eb485f;--danger:#ff453a;
   --st:max(env(safe-area-inset-top),12px);--sb:env(safe-area-inset-bottom);
   --ease:cubic-bezier(.32,.72,0,1);
   --num:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
@@ -28,38 +29,62 @@ body{position:fixed;inset:0;color:var(--txt);font-family:-apple-system,BlinkMacS
 button{font:inherit;color:inherit;background:none;border:0;outline:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 input{font:inherit;color:inherit;background:none;border:0;outline:0;border-radius:0;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
 svg{display:block;overflow:visible}
-@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* 위쪽 줄 */
+.bar{position:fixed;z-index:20;left:0;right:0;top:0;height:calc(var(--st) + 52px);padding:var(--st) 16px 0;display:flex;align-items:flex-start;pointer-events:none}
+.bar::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 30px);background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.85) 52%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent);mask-image:linear-gradient(to bottom,#000 52%,transparent)}
+.glass{position:relative;pointer-events:auto;height:44px;border-radius:22px;background:rgba(36,36,38,.82);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.35);display:flex;align-items:center}
+#editBtn{height:44px;min-width:70px;padding:0 18px;font-size:17px;font-weight:500;letter-spacing:-.3px;transition:opacity .15s}
+#editBtn:active{opacity:.45}
+#editBtn.on{font-weight:600}
+#editBtn:disabled{opacity:.35}
+.title{position:absolute;left:50%;top:var(--st);height:44px;line-height:44px;transform:translateX(-50%);font-size:17px;font-weight:600;letter-spacing:-.4px;pointer-events:none}
 
 /* 목록 */
-.topband{position:fixed;z-index:20;left:0;right:0;top:0;height:calc(var(--st) + 14px);background:linear-gradient(#000 55%,rgba(0,0,0,0));pointer-events:none}
-.scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-padding-top:calc(var(--st) + 20px)}
-.inner{min-height:calc(100% + 1px);padding:calc(var(--st) + 16px) 20px calc(var(--sb) + 110px)}
-.h1{margin:4px 0 6px;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.8px}
-.h2{display:flex;align-items:baseline;gap:8px;margin:44px 0 4px;font-size:22px;font-weight:700;letter-spacing:-.5px}
-.h2 span{font:600 20px var(--num);color:var(--txt3);font-variant-numeric:tabular-nums}
-.h2 span.bump{animation:bump .5s var(--ease)}
-.done-sec[hidden]{display:none}
-.list{list-style:none}
-.row{position:relative;display:flex;align-items:center;min-height:58px;padding:12px 0;background:var(--bg)}
-.row+.row{border-top:1px solid var(--line)}
-.r-ttl{flex:1;min-width:0;font-size:18px;font-weight:500;line-height:1.32;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere}
-.r-ep{flex:none;margin-left:12px;font:500 16px var(--num);letter-spacing:-.2px;color:var(--txt2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.r-ep.bump{animation:bump .34s var(--ease)}
-.r-plus{flex:none;position:relative;width:32px;height:32px;margin-left:14px;border-radius:50%;background:var(--fill2);display:flex;align-items:center;justify-content:center;transition:transform .16s var(--ease),background .16s}
-.r-plus::after{content:"";position:absolute;inset:-12px -14px -12px -10px}
-.r-plus:active{transform:scale(.86);background:var(--fill3)}
-.r-plus svg{width:12px;height:12px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.row.done .r-ttl{color:var(--txt2)}
-.row.done .r-ep{color:var(--txt3)}
-.row.done .r-plus{display:none}
-.nf{flex:1;display:flex}
-.nin{flex:1;min-width:0;height:34px;font-size:18px;font-weight:500;letter-spacing:-.4px;caret-color:var(--red)}
+.scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-padding-top:calc(var(--st) + 64px)}
+.inner{min-height:calc(100% + 1px);padding:calc(var(--st) + 62px) 16px calc(var(--sb) + 120px)}
+.sec{display:flex;align-items:baseline;gap:6px;padding:0 4px 8px 20px;font-size:15px;font-weight:600;letter-spacing:-.2px;color:var(--txt2)}
+.sec[hidden]{display:none}
+.sec span{font-variant-numeric:tabular-nums;color:var(--txt3)}
+.sec span.bump{display:inline-block;animation:bump .5s var(--ease)}
+#doneWrap{margin-top:28px}
+#doneWrap[hidden]{display:none}
+.list{position:relative;list-style:none;background:var(--card);border-radius:26px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.list:empty{display:none}
+.row{position:relative;display:flex;align-items:center;min-height:67px;padding:10px 14px 10px 20px;background:var(--card);transition:padding-left .3s var(--ease)}
+.row+.row::before{content:"";position:absolute;left:20px;right:16px;top:0;height:1px;background:var(--sep);pointer-events:none;transition:left .3s var(--ease)}
+.ttl{flex:1;min-width:0;padding:6px 0;font-size:20px;line-height:1.3;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere}
+.ep{flex:none;margin-left:10px;font-size:16px;letter-spacing:-.2px;color:var(--txt2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ep.bump{animation:bump .34s var(--ease)}
+.plus{flex:none;position:relative;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;transition:transform .16s var(--ease),background .16s}
+.plus::after{content:"";position:absolute;inset:-12px -14px -12px -8px}
+.plus:active{transform:scale(.86);background:var(--fill2)}
+.plus svg{width:13px;height:13px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.done-list .ttl{color:rgba(235,235,245,.62)}
+.done-list .ep{color:var(--txt3)}
+.done-list .plus{display:none}
+.del{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s,transform .3s var(--ease)}
+.del i{width:22px;height:22px;border-radius:50%;background:var(--danger);display:flex;align-items:center;justify-content:center}
+.del i::before{content:"";width:11px;height:2.4px;border-radius:2px;background:#fff}
+.handle{flex:none;display:none;width:44px;height:44px;margin:-6px -6px -6px 8px;align-items:center;justify-content:center;touch-action:none;color:#8e8e93;cursor:grab}
+.handle svg{width:19px;height:13px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+body.editing .row{padding-left:52px}
+body.editing .row+.row::before{left:52px}
+body.editing .del{opacity:1;transform:none;pointer-events:auto}
+body.editing .ep,body.editing .plus{display:none}
+body.editing #list .handle{display:flex}
+.row.lift{z-index:5;background:#262628;box-shadow:0 12px 32px rgba(0,0,0,.6);transition:none!important}
+.row.lift::before,.row.lift+.row::before{opacity:0}
+.nf{flex:1;min-width:0;display:flex}
+.nin{flex:1;min-width:0;height:46px;font-size:20px;letter-spacing:-.4px;caret-color:var(--red)}
 .nin::placeholder{color:var(--txt3)}
 
 /* 추가 버튼 */
-.fab{position:fixed;z-index:30;right:20px;bottom:calc(var(--sb) + 20px);width:58px;height:58px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(235,72,95,.22);transition:transform .25s var(--ease)}
+.fab{position:fixed;z-index:30;right:20px;bottom:calc(var(--sb) + 20px);width:60px;height:60px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(235,72,95,.22);transition:transform .25s var(--ease),opacity .2s}
 .fab:active{transform:scale(.9)}
 .fab svg{width:22px;height:22px;stroke:#fff;stroke-width:2.8;stroke-linecap:round}
+body.editing .fab{opacity:0;transform:scale(.5);pointer-events:none}
 
 /* 아래에서 올라오는 창 */
 .ov{position:fixed;z-index:50;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
@@ -71,13 +96,13 @@ svg{display:block;overflow:visible}
 body.kb .sheet{margin-bottom:8px}
 .sh-top{position:relative;height:46px;margin:0 -8px 8px;display:flex;align-items:center;justify-content:flex-end}
 .grab{position:absolute;left:50%;top:0;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(235,235,245,.22)}
-.sh-done{height:40px;padding:0 17px;border-radius:20px;background:var(--fill2);font-size:16px;font-weight:600;letter-spacing:-.2px;transition:opacity .15s}
+.sh-done{height:40px;padding:0 17px;border-radius:20px;background:var(--fill);font-size:16px;font-weight:600;letter-spacing:-.2px;transition:opacity .15s}
 .sh-done:active{opacity:.5}
-.tin{width:100%;height:54px;padding:0 16px;border-radius:16px;background:var(--fill2);font-size:19px;letter-spacing:-.3px;caret-color:var(--red)}
+.tin{width:100%;height:54px;padding:0 16px;border-radius:16px;background:var(--fill);font-size:19px;letter-spacing:-.3px;caret-color:var(--red)}
 .tin::placeholder{color:rgba(235,235,245,.3)}
 .stepper{display:flex;align-items:center;justify-content:space-between;padding:24px 4px 22px}
-.sbtn{flex:none;width:62px;height:62px;border-radius:50%;background:var(--fill2);display:flex;align-items:center;justify-content:center;transition:transform .15s var(--ease),background .15s}
-.sbtn:active{transform:scale(.9);background:var(--fill3)}
+.sbtn{flex:none;width:62px;height:62px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;transition:transform .15s var(--ease),background .15s}
+.sbtn:active{transform:scale(.9);background:var(--fill2)}
 .sbtn svg{width:20px;height:20px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 .snum{position:relative;flex:1;display:flex;align-items:baseline;justify-content:center;gap:3px;min-width:0}
 .nin2,.nmeas{font:600 46px/1.15 var(--num);letter-spacing:-1px;font-variant-numeric:tabular-nums}
@@ -90,7 +115,7 @@ body.kb .sheet{margin-bottom:8px}
 .big-btn{width:100%;height:54px;border-radius:18px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:17px;font-weight:600;letter-spacing:-.3px;transition:transform .15s var(--ease)}
 .big-btn:active{transform:scale(.97)}
 .big-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.big-btn.gray{background:var(--fill2)}
+.big-btn.gray{background:var(--fill)}
 .txt-btn{display:block;width:100%;height:50px;margin-top:4px;font-size:16px;font-weight:500;letter-spacing:-.2px;color:var(--danger);transition:opacity .15s}
 .txt-btn:active{opacity:.5}
 
@@ -102,29 +127,31 @@ body.kb .sheet{margin-bottom:8px}
 .alert b{display:block;font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.3px}
 .alert p span{display:block;margin-top:5px;font-size:15px;color:var(--txt2);letter-spacing:-.2px}
 .abtns{display:flex;gap:10px}
-.abtns button{flex:1;height:50px;border-radius:25px;background:var(--fill3);font-size:17px;font-weight:500;letter-spacing:-.3px;transition:opacity .15s}
+.abtns button{flex:1;height:50px;border-radius:25px;background:var(--fill2);font-size:17px;font-weight:500;letter-spacing:-.3px;transition:opacity .15s}
 .abtns button:active{opacity:.6}
 .abtns .red{color:var(--danger);font-weight:600}
 
 /* 알림 */
-.toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sb) + 96px);display:flex;align-items:center;gap:16px;max-width:calc(100% - 40px);padding:13px 20px;border-radius:26px;background:rgba(50,50,52,.95);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.45);font-size:15px;letter-spacing:-.2px;white-space:nowrap;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--sb) + 98px);display:flex;align-items:center;gap:16px;max-width:calc(100% - 40px);padding:13px 20px;border-radius:26px;background:rgba(50,50,52,.95);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.45);font-size:15px;letter-spacing:-.2px;white-space:nowrap;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
 .toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .toast button{font-size:15px;font-weight:600;color:var(--red)}
 .toast button[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="topband"></div>
-<main class="scroller" id="scroller">
-  <div class="inner">
-    <h1 class="h1">보는 중</h1>
-    <ul class="list" id="readList"></ul>
-    <section class="done-sec" id="doneSec" hidden>
-      <h2 class="h2" id="doneHead">다 본 웹툰<span id="doneN">0</span></h2>
-      <ul class="list" id="doneList"></ul>
-    </section>
+<header class="bar">
+  <div class="glass"><button id="editBtn" type="button">편집</button></div>
+  <div class="title">목록</div>
+</header>
+
+<main class="scroller" id="scroller"><div class="inner">
+  <p class="sec" id="readHead" hidden>보는 중</p>
+  <ul class="list" id="list"></ul>
+  <div id="doneWrap" hidden>
+    <p class="sec" id="doneHead">다 본 웹툰<span id="doneN">0</span></p>
+    <ul class="list done-list" id="doneList"></ul>
   </div>
-</main>
+</div></main>
 
 <button class="fab" id="fab" type="button" aria-label="웹툰 추가"><svg viewBox="0 0 22 22"><path d="M11 1.5v19M1.5 11h19"/></svg></button>
 
@@ -156,7 +183,7 @@ body.kb .sheet{margin-bottom:8px}
 'use strict';
 const KEY='webtoon-check-v1',MAXEP=99999;
 const $=s=>document.querySelector(s);
-const body=document.body,readList=$('#readList'),doneList=$('#doneList'),doneSec=$('#doneSec'),doneN=$('#doneN'),scroller=$('#scroller'),fab=$('#fab');
+const body=document.body,list=$('#list'),doneList=$('#doneList'),doneWrap=$('#doneWrap'),doneN=$('#doneN'),readHead=$('#readHead'),scroller=$('#scroller'),fab=$('#fab'),editBtn=$('#editBtn');
 const CHECK='<svg viewBox="0 0 12 12"><path d="M2 6.4l2.6 2.5L10 3.3"/></svg>';
 
 /* ---------- 저장 ---------- */
@@ -187,17 +214,16 @@ function fullDate(t){const d=new Date(t);return d.getFullYear()+'년 '+(d.getMon
 function ymd(t){const d=new Date(t);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
 
 /* ---------- 줄 ---------- */
-const ROW_HTML='<div class="r-ttl"></div><span class="r-ep"></span><button class="r-plus" type="button" aria-label="한 화 더"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10"/></svg></button>';
+const ROW_HTML='<button class="del" type="button" aria-label="삭제"><i></i></button><div class="ttl"></div><span class="ep"></span><button class="plus" type="button" aria-label="한 화 더"><svg viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></button><span class="handle" aria-label="순서 바꾸기"><svg viewBox="0 0 19 13"><path d="M1 1.2h17M1 6.5h17M1 11.8h17"/></svg></span>';
 const rowEls=new Map();
 function rowFor(it){
   let li=rowEls.get(it.id);
   if(!li){li=document.createElement('li');li.className='row';li.dataset.id=it.id;li.innerHTML=ROW_HTML;rowEls.set(it.id,li)}
-  li.classList.toggle('done',it.done);
-  const t=li.querySelector('.r-ttl');if(t.textContent!==it.title)t.textContent=it.title;
-  const e=li.querySelector('.r-ep'),s=it.ep+'화';if(e.textContent!==s)e.textContent=s;
+  const t=li.querySelector('.ttl');if(t.textContent!==it.title)t.textContent=it.title;
+  const e=li.querySelector('.ep'),s=it.ep+'화';if(e.textContent!==s)e.textContent=s;
   return li;
 }
-let newRow=null;
+let newRow=null,editing=false;
 function place(ul,arr,lead){
   let prev=(lead&&lead.parentNode===ul)?lead:null;
   for(const it of arr){const li=rowFor(it),ref=prev?prev.nextSibling:ul.firstChild;if(li!==ref)ul.insertBefore(li,ref);prev=li}
@@ -206,12 +232,18 @@ function render(anim,hero){
   const first=anim?snap():null;
   const keep=new Set(S.items.map(x=>x.id));
   for(const [id,li] of rowEls)if(!keep.has(id)){li.remove();rowEls.delete(id)}
-  const dn=finished();
-  place(readList,reading(),newRow);
+  const rd=reading(),dn=finished();
+  place(list,rd,newRow);
   place(doneList,dn,null);
-  doneSec.hidden=!dn.length;
-  doneN.textContent=dn.length;
+  sync();
   if(first)play(first,hero);
+}
+function sync(){
+  const dn=S.items.filter(x=>x.done).length;
+  readHead.hidden=!(S.items.length-dn)&&!newRow;
+  doneWrap.hidden=!dn;doneN.textContent=dn;
+  if(!S.items.length&&editing){editing=false;body.classList.remove('editing');editBtn.textContent='편집';editBtn.classList.remove('on')}
+  editBtn.disabled=!S.items.length;
 }
 function snap(){const m=new Map();for(const li of document.querySelectorAll('.list .row[data-id]'))m.set(li.dataset.id,li.getBoundingClientRect().top);return m}
 let playT=0;
@@ -232,7 +264,7 @@ function collapse(li,done){
   const h=li.offsetHeight;
   li.style.transition='none';li.style.height=h+'px';li.style.minHeight='0';li.style.overflow='hidden';
   void li.offsetHeight;
-  li.style.transition='height .3s var(--ease),opacity .2s ease,padding .3s var(--ease)';
+  li.style.transition='height .3s var(--ease),opacity .22s ease,padding .3s var(--ease)';
   li.style.height='0px';li.style.opacity='0';li.style.paddingTop='0px';li.style.paddingBottom='0px';
   setTimeout(()=>{done&&done();for(const p of ['transition','height','minHeight','overflow','opacity','paddingTop','paddingBottom'])li.style[p]=''},310);
 }
@@ -243,7 +275,7 @@ function inc(id,d){
   const it=find(id);if(!it||it.done)return false;
   const n=clampEp(it.ep+d);if(n===it.ep)return false;
   it.ep=n;it.at=Date.now();save();
-  const li=rowEls.get(id);if(li){const e=li.querySelector('.r-ep');e.textContent=n+'화';bump(e)}
+  const li=rowEls.get(id);if(li){const e=li.querySelector('.ep');e.textContent=n+'화';bump(e)}
   return true;
 }
 function finish(id){
@@ -278,16 +310,87 @@ hapL.innerHTML='<input type="checkbox" switch tabindex="-1">';body.appendChild(h
 function haptic(){const a=document.activeElement;if(a&&a.tagName==='INPUT')return;try{hapL.click()}catch(e){}}
 
 /* ---------- 목록 터치 ---------- */
-for(const ul of [readList,doneList]){
-  ul.addEventListener('pointerdown',e=>{const p=e.target.closest('.r-plus');if(p){const id=p.closest('.row').dataset.id;holdStart(p,()=>inc(id,1))}});
+for(const ul of [list,doneList]){
+  ul.addEventListener('pointerdown',e=>{
+    const p=e.target.closest('.plus');
+    if(p&&!editing){const id=p.closest('.row').dataset.id;holdStart(p,()=>inc(id,1))}
+    const h=e.target.closest('.handle');
+    if(h&&editing&&ul===list)dragStart(e,h);
+  });
   ul.addEventListener('click',e=>{
     const li=e.target.closest('.row');if(!li||!li.dataset.id)return;
-    const id=li.dataset.id,p=e.target.closest('.r-plus');
+    const id=li.dataset.id,p=e.target.closest('.plus');
     if(p){if(swallowHold(p))return;if(inc(id,1))haptic();return}
+    if(e.target.closest('.del')){if(editing)askDelete(id);return}
+    if(e.target.closest('.handle'))return;
     openSheet(id);
   });
 }
-// '다 본 웹툰'을 꾹 누르면 목록을 글로 복사 (폰 바꿀 때·아이콘 다시 추가할 때 옮기기용)
+
+/* ---------- 편집 ---------- */
+function setEditing(v){
+  if(v&&!S.items.length)return;
+  if(v&&newRow)newRow.querySelector('input').blur();
+  editing=v;body.classList.toggle('editing',v);
+  editBtn.textContent=v?'완료':'편집';editBtn.classList.toggle('on',v);
+  sync();
+}
+editBtn.addEventListener('click',()=>setEditing(!editing));
+
+/* 순서 바꾸기 (보는 중) */
+let drag=null;
+function dragStart(e,h){
+  e.preventDefault();
+  const li=h.closest('.row'),arr=[...list.querySelectorAll('.row[data-id]')],idx=arr.indexOf(li);
+  if(idx<0)return;
+  const rects=arr.map(r=>{const b=r.getBoundingClientRect();return{top:b.top,bottom:b.bottom,h:b.height}});
+  drag={li,arr,idx,to:idx,rects,lo:0,hi:arr.length-1,y0:e.clientY,y:e.clientY,s0:scroller.scrollTop,pid:e.pointerId,h:rects[idx].h,raf:0,
+    edgeTop:document.querySelector('.bar').getBoundingClientRect().bottom,edgeBot:window.innerHeight};
+  try{h.setPointerCapture(e.pointerId)}catch(_){}
+  li.classList.add('lift');
+  arr.forEach(r=>{if(r!==li)r.style.transition='transform .25s var(--ease)'});
+  drag.raf=requestAnimationFrame(dragTick);
+}
+function dragMove(){
+  const d=drag,dy=d.y-d.y0+(scroller.scrollTop-d.s0),r0=d.rects[d.idx];
+  const cdy=Math.max(d.rects[d.lo].top-r0.top,Math.min(d.rects[d.hi].bottom-r0.bottom,dy));
+  d.li.style.transform='translateY('+cdy+'px)';
+  const top=r0.top+cdy,bot=r0.bottom+cdy;let to=d.idx;
+  if(cdy<0){for(let i=d.idx-1;i>=d.lo;i--){const r=d.rects[i];if(top<r.top+r.h/2)to=i;else break}}
+  else if(cdy>0){for(let i=d.idx+1;i<=d.hi;i++){const r=d.rects[i];if(bot>r.top+r.h/2)to=i;else break}}
+  if(to!==d.to){
+    d.to=to;
+    d.arr.forEach((r,i)=>{if(r===d.li)return;let s=0;if(to>d.idx&&i>d.idx&&i<=to)s=-d.h;else if(to<d.idx&&i<d.idx&&i>=to)s=d.h;r.style.transform=s?'translateY('+s+'px)':''});
+  }
+}
+function dragTick(){
+  if(!drag)return;
+  const d=drag;let v=0;
+  if(d.y<d.edgeTop+36)v=-Math.min(16,(d.edgeTop+36-d.y)/4+2);
+  else if(d.y>d.edgeBot-70)v=Math.min(16,(d.y-(d.edgeBot-70))/4+2);
+  if(v){const b=scroller.scrollTop;scroller.scrollTop=b+v;if(scroller.scrollTop!==b)dragMove()}
+  d.raf=requestAnimationFrame(dragTick);
+}
+function dragEnd(){
+  const d=drag;if(!d)return;drag=null;cancelAnimationFrame(d.raf);
+  const ids=d.arr.map(r=>r.dataset.id),[m]=ids.splice(d.idx,1);ids.splice(d.to,0,m);
+  const first=new Map();d.arr.forEach(r=>first.set(r.dataset.id,r.getBoundingClientRect().top));
+  d.arr.forEach(r=>{r.style.transition='none';r.style.transform=''});
+  d.li.classList.remove('lift');
+  if(d.to!==d.idx){
+    const pos=new Map(ids.map((id,i)=>[id,i])),orig=new Map(S.items.map((x,i)=>[x.id,i]));
+    const k=x=>pos.has(x.id)?pos.get(x.id):1e6+orig.get(x.id);
+    S.items.sort((a,b)=>k(a)-k(b));save();
+  }
+  render(false);play(first,m);
+  requestAnimationFrame(()=>d.arr.forEach(r=>{if(r.style.transition==='none')r.style.transition=''}));
+}
+list.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.pid){drag.y=e.clientY;dragMove()}});
+list.addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.pid)dragEnd()});
+list.addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.pid)dragEnd()});
+list.addEventListener('lostpointercapture',e=>{if(drag&&e.pointerId===drag.pid)dragEnd()});
+
+/* '다 본 웹툰'을 꾹 누르면 목록을 글로 복사 (폰 바꿀 때·아이콘 다시 추가할 때 옮기기용) */
 (()=>{
   const el=$('#doneHead');let t=0,p0=null;
   el.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY];clearTimeout(t);t=setTimeout(()=>{p0=null;toast('목록을 글로 복사할까요?','복사',()=>copyText(listText()))},600)});
@@ -328,11 +431,12 @@ function parseText(text){
 }
 let bulkText=null;
 function startAdd(){
+  if(editing)return;
   if(newRow){newRow.querySelector('input').focus();return}
   const li=document.createElement('li');li.className='row new';
-  li.innerHTML='<form class="nf" autocomplete="off"><input class="nin" type="text" enterkeyhint="done" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="제목" aria-label="제목"></form>';
+  li.innerHTML='<form class="nf" autocomplete="off"><input class="nin" type="text" enterkeyhint="done" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-label="제목"></form>';
   const first=snap();
-  readList.insertBefore(li,readList.firstChild);newRow=li;
+  list.insertBefore(li,list.firstChild);newRow=li;readHead.hidden=false;
   play(first);
   const inp=li.querySelector('input');
   inp.focus({preventScroll:true});
@@ -349,7 +453,7 @@ function commitAdd(li,text){
   if(newRow!==li)return;
   newRow=null;
   const parsed=parseText(text);
-  if(!parsed.length){collapse(li,()=>li.remove());return}
+  if(!parsed.length){collapse(li,()=>{li.remove();sync()});return}
   const now=Date.now();
   const items=parsed.map(p=>({id:uid(),title:p.title,ep:p.ep,done:p.done,c:(S.seq++)%10,at:(!p.done&&p.ep>0)?now:null,doneAt:p.done?p.doneAt:null}));
   S.items.unshift(...items);save();
@@ -396,7 +500,7 @@ function applySheet(id){
   if(ep!==it.ep){it.ep=ep;ch=true;epCh=true;if(!it.done)it.at=Date.now()}
   if(!ch)return;
   save();
-  const li=rowEls.get(id);if(li){rowFor(it);if(epCh)bump(li.querySelector('.r-ep'))}
+  const li=rowEls.get(id);if(li){rowFor(it);if(epCh)bump(li.querySelector('.ep'))}
 }
 function numVal(){return clampEp(nIn.value)}
 function sizeNum(){nMeas.textContent=nIn.value||'0';nIn.style.width=Math.ceil(nMeas.getBoundingClientRect().width+4)+'px'}
