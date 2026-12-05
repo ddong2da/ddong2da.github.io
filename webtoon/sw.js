@@ -1,5 +1,5 @@
 // 웹툰 체크: 인터넷이 될 땐 항상 새 버전, 안 될 땐 저장해 둔 버전으로 열기
-const C='webtoon-v2';
+const C='webtoon-v3';
 const scope=new URL(self.registration.scope);
 const norm=u=>{const x=new URL(u);x.search='';x.hash='';if(x.pathname.endsWith('/index.html'))x.pathname=x.pathname.slice(0,-10);return x.href};
 self.addEventListener('install',e=>{
