@@ -54,15 +54,16 @@ svg{display:block;overflow:visible}
 .list:empty{display:none}
 .row{position:relative;display:flex;align-items:center;min-height:67px;padding:10px 14px 10px 20px;background:var(--card);transition:padding-left .3s var(--ease)}
 .row+.row::before{content:"";position:absolute;left:20px;right:16px;top:0;height:1px;background:var(--sep);pointer-events:none;transition:left .3s var(--ease)}
-.ttl{flex:1;min-width:0;padding:6px 0;font-size:20px;line-height:1.3;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere}
+.ttl{flex:1;min-width:0;padding:6px 0;font-size:20px;line-height:1.3;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere;text-decoration-line:line-through;text-decoration-color:transparent;text-decoration-thickness:1.5px;transition:color .3s,text-decoration-color .3s}
 .ep{flex:none;margin-left:10px;font-size:16px;letter-spacing:-.2px;color:var(--txt2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ep.bump{animation:bump .34s var(--ease)}
 .plus{flex:none;position:relative;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;transition:transform .16s var(--ease),background .16s}
 .plus::after{content:"";position:absolute;inset:-12px -14px -12px -8px}
 .plus:active{transform:scale(.86);background:var(--fill2)}
 .plus svg{width:13px;height:13px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.done-list .ttl{color:rgba(235,235,245,.62)}
-.done-list .ep{color:var(--txt3)}
+.row.done .ttl{color:#c7c7cc;text-decoration-color:#c7c7cc}
+.row.done .ep{color:var(--txt3)}
+.row.done .plus{opacity:0;pointer-events:none;transition:opacity .2s}
 .done-list .plus{display:none}
 .del{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s,transform .3s var(--ease)}
 .del i{width:22px;height:22px;border-radius:50%;background:var(--danger);display:flex;align-items:center;justify-content:center}
@@ -219,6 +220,7 @@ const rowEls=new Map();
 function rowFor(it){
   let li=rowEls.get(it.id);
   if(!li){li=document.createElement('li');li.className='row';li.dataset.id=it.id;li.innerHTML=ROW_HTML;rowEls.set(it.id,li)}
+  li.classList.toggle('done',it.done);
   const t=li.querySelector('.ttl');if(t.textContent!==it.title)t.textContent=it.title;
   const e=li.querySelector('.ep'),s=it.ep+'화';if(e.textContent!==s)e.textContent=s;
   return li;
@@ -278,11 +280,15 @@ function inc(id,d){
   const li=rowEls.get(id);if(li){const e=li.querySelector('.ep');e.textContent=n+'화';bump(e)}
   return true;
 }
+let finT=0;
 function finish(id){
   const it=find(id);if(!it||it.done)return;
   it.done=true;it.doneAt=Date.now();save();
-  render(true,id);bump(doneN);
-  toast('다 본 웹툰으로 옮겼어요','되돌리기',()=>{if(!it.done)return;it.done=false;it.doneAt=null;save();render(true,id)});
+  const li=rowEls.get(id);
+  clearTimeout(finT);
+  if(li&&li.isConnected){li.classList.add('done');finT=setTimeout(()=>{render(true,id);bump(doneN)},650)}
+  else{render(true,id);bump(doneN)}
+  toast('다 본 웹툰으로 옮겼어요','되돌리기',()=>{if(!it.done)return;clearTimeout(finT);it.done=false;it.doneAt=null;save();render(true,id)});
 }
 function unfinish(id){
   const it=find(id);if(!it||!it.done)return;
