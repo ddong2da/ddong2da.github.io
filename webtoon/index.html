@@ -48,20 +48,14 @@ svg{display:block;overflow:visible}
 #doneWrap[hidden]{display:none}
 .list{position:relative;list-style:none;background:var(--card);border-radius:26px;overflow:hidden;isolation:isolate;transform:translateZ(0)}
 .list:empty{display:none}
-.row{position:relative;display:flex;align-items:center;min-height:67px;padding:10px 14px 10px 20px;background:var(--card);transition:padding-left .3s var(--ease)}
-.row+.row::before{content:"";position:absolute;left:20px;right:16px;top:0;height:1px;background:var(--sep);pointer-events:none;transition:left .3s var(--ease)}
+.row{position:relative;display:flex;align-items:center;min-height:67px;padding:10px 20px;background:var(--card);transition:padding-left .3s var(--ease)}
+.row+.row::before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:var(--sep);pointer-events:none;transition:left .3s var(--ease)}
 .ttl{flex:1;min-width:0;padding:6px 0;font-size:20px;line-height:1.3;letter-spacing:-.4px;word-break:keep-all;overflow-wrap:anywhere;text-decoration-line:line-through;text-decoration-color:transparent;text-decoration-thickness:1.5px;transition:color .3s,text-decoration-color .3s}
 .ep{flex:none;margin-left:10px;font-size:16px;letter-spacing:-.2px;color:var(--txt2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ep.bump{animation:bump .34s var(--ease)}
-.plus{flex:none;position:relative;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;transition:transform .16s var(--ease),background .16s}
-.plus::after{content:"";position:absolute;inset:-12px -14px -12px -8px}
-.plus:active{transform:scale(.86);background:var(--fill2)}
-.plus svg{width:13px;height:13px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
 .row.done .ttl{color:#c7c7cc;text-decoration-color:#c7c7cc}
 .row.done .ep{opacity:0;transition:opacity .25s}
 .done-list .ep{display:none}
-.row.done .plus{opacity:0;pointer-events:none;transition:opacity .2s}
-.done-list .plus{display:none}
 .nf{flex:1;min-width:0;display:flex}
 .nin{flex:1;min-width:0;height:46px;font-size:20px;letter-spacing:-.4px;caret-color:var(--pink)}
 .nin::placeholder{color:var(--txt3)}
@@ -196,7 +190,7 @@ function finished(){const a=S.items.map((x,i)=>[x,i]).filter(p=>p[0].done);a.sor
 function ymd(t){const d=new Date(t);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()}
 
 /* ---------- 줄 ---------- */
-const ROW_HTML='<div class="ttl"></div><span class="ep"></span><button class="plus" type="button" aria-label="한 화 더"><svg viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></button>';
+const ROW_HTML='<div class="ttl"></div><span class="ep"></span>';
 const rowEls=new Map();
 function rowFor(it){
   let li=rowEls.get(it.id);
@@ -252,13 +246,6 @@ function collapse(li,done){
 function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 
 /* ---------- 회차 / 다 봤음 ---------- */
-function inc(id,d){
-  const it=find(id);if(!it||it.done)return false;
-  const n=clampEp(it.ep+d);if(n===it.ep)return false;
-  it.ep=n;it.at=Date.now();save();
-  const li=rowEls.get(id);if(li){const e=li.querySelector('.ep');e.textContent=n+'화';bump(e)}
-  return true;
-}
 let finT=0;
 function finish(id){
   const it=find(id);if(!it||it.done)return;
@@ -271,10 +258,17 @@ function finish(id){
 }
 function unfinish(id){
   const it=find(id);if(!it||!it.done)return;
-  it.done=false;it.doneAt=null;
-  S.items.splice(S.items.indexOf(it),1);S.items.unshift(it);save();
+  const prev={ep:it.ep,at:it.at,doneAt:it.doneAt,idx:S.items.indexOf(it)};
+  // 다시 보는 중으로 옮기면 0화부터
+  it.done=false;it.doneAt=null;it.ep=0;it.at=null;
+  S.items.splice(prev.idx,1);S.items.unshift(it);save();
   render(true,id);
-  toast('보는 중으로 옮겼어요');
+  toast('보는 중으로 옮겼어요','되돌리기',()=>{
+    if(it.done||!find(id))return;
+    it.done=true;it.ep=prev.ep;it.at=prev.at;it.doneAt=prev.doneAt;
+    S.items.splice(S.items.indexOf(it),1);S.items.splice(Math.min(prev.idx,S.items.length),0,it);save();
+    render(true,id);
+  });
 }
 
 /* ---------- 손 떼지 않고 누르면 계속 ---------- */
@@ -296,15 +290,9 @@ function haptic(){const a=document.activeElement;if(a&&a.tagName==='INPUT')retur
 
 /* ---------- 목록 터치 ---------- */
 for(const ul of [list,doneList]){
-  ul.addEventListener('pointerdown',e=>{
-    const p=e.target.closest('.plus');
-    if(p){const id=p.closest('.row').dataset.id;holdStart(p,()=>inc(id,1))}
-  });
   ul.addEventListener('click',e=>{
     const li=e.target.closest('.row');if(!li||!li.dataset.id)return;
-    const id=li.dataset.id,p=e.target.closest('.plus');
-    if(p){if(swallowHold(p))return;if(inc(id,1))haptic();return}
-    openSheet(id);
+    openSheet(li.dataset.id);
   });
 }
 
