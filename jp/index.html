@@ -13,7 +13,7 @@
 <title>일어 독학</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preload" as="image" href="teacher.jpg">
+<link rel="preload" as="image" href="teacher.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -1241,17 +1241,17 @@ const SFX={
 
 
 /* ═════════ 선생님 ═════════ */
-let TPIC='teacher.jpg';
+let TPIC='teacher.jpg?v=2';
 const tw=(size,live)=>'<span class="tw '+size+(live===false?'':' live')+'"><img src="'+esc(TPIC)+'" alt="" draggable="false"></span>';
 const jpWrap=h=>h.replace(/[぀-ヿ㐀-鿿々ー！？、。〜]+/g,m=>'<span class="jp">'+m+'</span>');
 const LASTL={};
 function pick(key,arr){if(arr.length<2)return arr[0];let i;do{i=rnd(arr.length)}while(i===LASTL[key]);LASTL[key]=i;return arr[i]}
 const TL={
- hi_first:['반가워! 오늘부터 내가 일본어 알려 줄게. 천천히 같이 가 보자.'],
+ hi_first:['반가워! 나 감스트야. 오늘부터 내가 일본어 알려 줄게. 천천히 같이 가 보자.'],
  hi_done:['오늘 목표는 끝! 더 하고 싶으면 나야 좋지.','벌써 다 했어? 오늘 진짜 열심히 했다.','오늘 도장 찍었어. 남은 시간엔 푹 쉬어.'],
  hi_streak:['연속 {n}일째야. 오늘도 도장 찍고 가자.','{n}일 연속이네. 여기서 끊기면 아깝잖아.'],
  hi_morning:['일어났어? 문장 몇 개만 같이 하고 시작하자.','아침엔 소리 내서 읽는 게 제일 잘 들어가.'],
- hi_day:['오늘은 {sc}부터 할까? 내가 먼저 읽어 줄게.','짧게 10개만 하고 가자. 금방이야.','오늘의 한자는 {k}야. 같이 써 볼래?'],
+ hi_day:['오늘은 {sc}부터 할까? 내가 먼저 읽어 줄게.','짧게 10개만 하고 가자. 금방이야.','감스트 쌤이랑 10분만 하자. 딱 10분!','오늘의 한자는 {k}야. 같이 써 볼래?'],
  hi_night:['오늘 하루 수고했어. 자기 전에 몇 개만 같이 하자.','밤엔 조용히 따라 쓰기 어때? 오늘의 한자 {k} 골라 놨어.'],
  speak:['어떤 상황부터 할래? 식당이랑 편의점부터 하면 여행 가서 바로 써먹어.','위에서부터 차례대로 해도 좋아. 내가 하나씩 읽어 줄게.'],
  write:['획순대로 쓰면 글씨가 훨씬 예뻐져. 빨간 점에서 시작하면 돼.','히라가나부터 차근차근 가자. 다 쓰면 도장 찍어 줄게.'],
@@ -1315,7 +1315,7 @@ const tl=(key,o)=>pick(key,TL[key]).replace(/\{(\w+)\}/g,(_,k)=>o&&o[k]!=null?St
 const bubHTML=t=>jpWrap(esc(t));
 function trow(size,text,id,cls){return '<div class="tr'+(cls?' '+cls:'')+'">'+tw(size)+'<div class="bub"'+(id?' id="'+id+'"':'')+'>'+bubHTML(text)+'</div></div>'}
 function tsay(id,text,err){const b=$('#'+id);if(!b)return;b.innerHTML=bubHTML(text);b.classList.toggle('err',!!err);b.style.animation='none';void b.offsetWidth;b.style.animation=''}
-async function loadTeacherPic(){const d=await IDB.get('tp:pic');if(d&&typeof d==='string'&&d.indexOf('data:image')===0){TPIC=d;render(true)}}
+async function loadTeacherPic(){const d=await IDB.get('tp:pic2');if(d&&typeof d==='string'&&d.indexOf('data:image')===0){TPIC=d;render(true)}}
 
 /* ═════════ 화면 이동 ═════════ */
 const V={},A={},ACT={};
@@ -1913,8 +1913,8 @@ V.settings=()=>{
  '<section class="set"><h2>문장 위 발음</h2>'+seg('pron',[['ko','한글 발음'],['kana','후리가나'],['off','숨기기']])+'</section>'+
  '<section class="set"><h2>읽어 주는 속도</h2>'+seg('rate',[['0.7','느리게'],['0.9','보통'],['1.05','빠르게']])+'</section>'+
  '<section class="set"><h2>하루 목표</h2>'+seg('goal',[['5','5개'],['10','10개'],['20','20개'],['30','30개']])+'</section>'+
- '<section class="set"><h2>선생님</h2><div class="rows"><div class="rowb tset">'+tw('m',false)+'<span class="tsn">사진</span><button class="chip" data-a="tpic">바꾸기</button>'+(TPIC.indexOf('data:')===0?'<button class="chip" data-a="tpicreset">기본</button>':'')+'</div></div><input type="file" id="tpicf" accept="image/*" hidden></section>'+
- '<section class="set"><h2>선생님 목소리</h2><div id="voices">'+voicesHTML()+'</div></section>'+
+ '<section class="set"><h2>감스트 쌤</h2><div class="rows"><div class="rowb tset">'+tw('m',false)+'<span class="tsn">사진</span><button class="chip" data-a="tpic">바꾸기</button>'+(TPIC.indexOf('data:')===0?'<button class="chip" data-a="tpicreset">기본</button>':'')+'</div></div><input type="file" id="tpicf" accept="image/*" hidden></section>'+
+ '<section class="set"><h2>감스트 쌤 목소리</h2><div id="voices">'+voicesHTML()+'</div></section>'+
  '<section class="set"><div class="rows"><button class="rowb" data-a="tog" data-k="auto">문장 자동으로 읽어 주기<span class="sw'+(st.auto?' on':'')+'"></span></button><button class="rowb" data-a="tog" data-k="sfx">효과음<span class="sw'+(st.sfx?' on':'')+'"></span></button></div></section>'+
  '<section class="set"><div class="rows"><button class="rowb" data-a="kvall">획순 데이터 미리 받아 두기<span class="v" id="kvp">… / '+(KANA.length+KJ.length)+'</span></button><button class="rowb danger" data-a="reset">기록 초기화</button></div></section>'+
  '<p class="credit">획순 데이터 KanjiVG · Ulrich Apel · CC BY-SA 3.0</p></div>';
@@ -2044,7 +2044,7 @@ Object.assign(ACT,{
   toast(bad?bad+'자는 못 받았어요. 인터넷 연결을 확인해 주세요':'모두 받아 뒀어요. 이제 인터넷 없이도 획순이 나와요');
  },
  tpic:()=>{const f=$('#tpicf');if(f){f.value='';f.click()}},
- tpicreset:async()=>{await IDB.set('tp:pic','');TPIC='teacher.jpg';render(true);toast('기본 사진으로 바꿨어요')},
+ tpicreset:async()=>{await IDB.set('tp:pic2','');TPIC='teacher.jpg?v=2';render(true);toast('기본 사진으로 바꿨어요')},
  reset:()=>openSheet('<h3 class="sht">기록을 모두 지울까요?</h3><p class="note" style="margin:0 2px 4px;line-height:1.6">출석 도장, 점수, 저장한 문장, 틀린 문제가 사라져요. 글꼴 같은 설정은 그대로 남아요.</p><div class="btns"><button class="btn" data-a="closeSheet">취소</button><button class="btn pri" data-a="doreset">지우기</button></div>'),
  doreset:()=>{const st=S.st;try{localStorage.removeItem(KEY)}catch(e){}load();S.st=st;save();tabTo('home');toast('기록을 지웠어요')}
 });
@@ -2062,7 +2062,7 @@ document.addEventListener('change',e=>{
   const n=Math.min(img.naturalWidth,img.naturalHeight),cv=document.createElement('canvas');cv.width=cv.height=480;
   cv.getContext('2d').drawImage(img,(img.naturalWidth-n)/2,(img.naturalHeight-n)/2,n,n,0,0,480,480);
   URL.revokeObjectURL(url);const d=cv.toDataURL('image/jpeg',.86);
-  await IDB.set('tp:pic',d);TPIC=d;render(true);toast('선생님 사진을 바꿨어요');
+  await IDB.set('tp:pic2',d);TPIC=d;render(true);toast('선생님 사진을 바꿨어요');
  };
  img.onerror=()=>{URL.revokeObjectURL(url);toast('이 사진은 열 수 없어요')};
  img.src=url;
