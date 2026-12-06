@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>FILE No.0427</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14;--bg2:#0d1222;--ink:#ece6d8;--ink2:rgba(236,230,216,.62);--ink3:rgba(236,230,216,.3);
+  --gold:#c9a96e;--gold2:#e8d3a2;--line:rgba(201,169,110,.28);--red:#b5443b;
+  --serif:"Noto Serif KR","Noto Serif JP",serif;--latin:"Cormorant Garamond",serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-behavior:smooth}
+body{color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+body.locked{overflow:hidden;height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--bg)}
+
+/* ---------- background ---------- */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+main{position:relative;z-index:2}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,transparent,var(--gold));z-index:50;box-shadow:0 0 12px var(--gold)}
+
+/* ---------- opening ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:opacity 1.2s var(--ease),visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .log{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.08em;color:var(--gold);min-height:7.5em;width:min(320px,100%);white-space:pre-wrap;line-height:1.9;opacity:.9}
+#intro .log .cur{display:inline-block;width:.6em;height:1em;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#openBtn{opacity:0;pointer-events:none;transition:opacity 1s;font-family:var(--latin);letter-spacing:.5em;font-size:13px;color:var(--ink2);padding:14px 24px 14px 30px;border:1px solid var(--line)}
+#openBtn.show{opacity:1;pointer-events:auto;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 24px rgba(201,169,110,.25)}}
+#intro .skip{position:absolute;bottom:calc(20px + var(--sb));right:20px;font-size:11px;color:var(--ink3);letter-spacing:.2em}
+
+/* ---------- common ---------- */
+section{position:relative;padding:120px 24px;max-width:960px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:48px}
+.sec-head .no{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:15px}
+.sec-head h2{font-family:var(--latin);font-weight:400;font-size:clamp(34px,7vw,56px);letter-spacing:.06em;line-height:1}
+.sec-head .ko{font-size:12px;color:var(--ink3);letter-spacing:.3em;margin-left:auto}
+.rv{opacity:0;transform:translateY(36px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);opacity:.6;font-size:10px;letter-spacing:.6em;padding:0 24px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;max-width:160px;background:linear-gradient(90deg,transparent,var(--line))}
+.divider::after{transform:scaleX(-1)}
+
+/* ---------- hero ---------- */
+#hero{min-height:100svh;display:grid;place-items:center;padding:calc(40px + var(--st)) 24px 130px;max-width:none;overflow:hidden}
+.hero-in{position:relative;width:min(1000px,100%);display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+.file-tag{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.3em;color:var(--gold);border:1px solid var(--line);padding:6px 12px;margin-bottom:36px}
+.portrait{position:relative;width:min(300px,68vw);aspect-ratio:3/4;margin-bottom:40px}
+.portrait .frame{position:absolute;inset:0;border:1px solid var(--line)}
+.portrait .frame::before,.portrait .frame::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold)}
+.portrait .frame::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.portrait .frame::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.portrait .art{position:absolute;inset:12px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#1c2440,#080b16 75%)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .moon{position:absolute;left:50%;top:22%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  box-shadow:inset -18px 6px 0 0 var(--gold2);filter:drop-shadow(0 0 30px rgba(232,211,162,.45));animation:moon 9s ease-in-out infinite}
+@keyframes moon{50%{transform:translate(-50%,-8px)}}
+.portrait .kanji{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(34px,10vw,48px);letter-spacing:.2em;color:var(--ink);text-shadow:0 0 24px rgba(0,0,0,.8)}
+.portrait .hint{position:absolute;bottom:8px;width:100%;text-align:center;font-size:9px;letter-spacing:.2em;color:var(--ink3)}
+.epithet{font-size:13px;letter-spacing:.5em;color:var(--gold);margin-bottom:10px;padding-left:.5em}
+.name{font-weight:900;font-size:clamp(48px,14vw,104px);letter-spacing:.12em;line-height:1.1;padding-left:.12em}
+.name span{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg);filter:blur(10px)}
+.ready .name span{animation:charIn 1.2s var(--ease) forwards}
+@keyframes charIn{to{opacity:1;transform:none;filter:none}}
+.latin{font-family:var(--latin);font-style:italic;font-size:clamp(16px,4vw,22px);color:var(--ink2);letter-spacing:.3em;margin-top:6px}
+.hero-quote{margin-top:36px;font-size:15px;color:var(--ink2);max-width:28em;min-height:3.6em}
+.scroll-cue{position:absolute;bottom:calc(24px + var(--sb));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--latin);font-size:11px;letter-spacing:.4em;color:var(--ink3)}
+.scroll-cue::after{content:"";width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.side-text{position:absolute;top:50%;writing-mode:vertical-rl;font-family:var(--latin);font-size:11px;letter-spacing:.5em;color:var(--ink3);transform:translateY(-50%)}
+.side-text.l{left:12px}.side-text.r{right:12px}
+
+/* ---------- profile ---------- */
+.profile{display:grid;grid-template-columns:1fr;gap:40px}
+.p-table{border-top:1px solid var(--line)}
+.p-row{display:grid;grid-template-columns:7.5em 1fr;padding:15px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.p-row dt{color:var(--gold);font-size:12px;letter-spacing:.2em;padding-top:3px}
+.p-row dd{font-weight:500}
+.p-row dd small{display:block;color:var(--ink3);font-weight:300;font-size:12px}
+.p-desc{font-size:15.5px;color:var(--ink2);line-height:2.1}
+.p-desc p+p{margin-top:1.2em}
+.p-desc b{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,rgba(201,169,110,.28) 0)}
+.palette{display:flex;gap:10px;margin-top:28px}
+.palette i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);position:relative}
+.palette i::after{content:attr(data-c);position:absolute;top:42px;left:50%;transform:translateX(-50%);font-size:9px;font-style:normal;color:var(--ink3);font-family:ui-monospace,monospace}
+@media(min-width:760px){.profile{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+#radar{width:min(380px,100%);margin:0 auto;display:block;overflow:visible}
+#radar .grid{fill:none;stroke:var(--line);stroke-width:1}
+#radar .axis{stroke:var(--line)}
+#radar .area{fill:rgba(201,169,110,.18);stroke:var(--gold);stroke-width:1.5;filter:drop-shadow(0 0 10px rgba(201,169,110,.5))}
+#radar .dot{fill:var(--gold2)}
+#radar text{fill:var(--ink2);font-size:12px;font-family:var(--serif);letter-spacing:.1em}
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.bar-row .top span:last-child{font-family:var(--latin);color:var(--gold);font-size:16px;font-style:italic}
+.bar-row .track{height:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.bar-row .fill{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
+.bar-row .note{font-size:11.5px;color:var(--ink3);margin-top:6px}
+@media(min-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* ---------- personality ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.tags span{font-size:13px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);transition:.3s}
+.tags span:hover{border-color:var(--gold);color:var(--gold2)}
+.ld{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ld-box{padding:24px 20px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.06)}
+.ld-box h3{font-family:var(--latin);font-weight:400;font-size:22px;letter-spacing:.1em;margin-bottom:14px}
+.ld-box h3 em{display:block;font-size:11px;font-style:normal;color:var(--ink3);margin-top:2px;font-family:var(--serif);letter-spacing:.2em}
+.ld-box li{list-style:none;font-size:14px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08);color:var(--ink2)}
+.ld-box li:last-child{border:0}
+.ld-box.like h3{color:var(--gold2)}.ld-box.dis h3{color:#9aa3b8}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:32px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),var(--line) 30%,var(--line) 70%,transparent)}
+.tl-item{position:relative;padding-bottom:56px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);transition:.6s}
+.tl-item.in::before{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.tl-age{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.1em}
+.tl-title{font-weight:700;font-size:19px;margin:2px 0 8px}
+.tl-text{font-size:14.5px;color:var(--ink2);line-height:2}
+.redact{position:relative;cursor:pointer;display:inline}
+.redact .bk{background:var(--ink);color:transparent;padding:0 .2em;border-radius:1px;transition:background .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.redact.open .bk{background:transparent;color:var(--red);animation:glitch .5s steps(2) 1}
+.redact-hint{font-size:10px;letter-spacing:.2em;color:var(--red);margin-top:8px;display:block;opacity:.8}
+@keyframes glitch{0%{text-shadow:2px 0 #0ff,-2px 0 #f0f;transform:translateX(2px)}50%{text-shadow:-2px 0 #0ff,2px 0 #f0f;transform:translateX(-2px)}100%{text-shadow:none;transform:none}}
+.stamp{display:inline-block;margin-top:10px;border:2px solid var(--red);color:var(--red);font-size:11px;font-weight:900;letter-spacing:.3em;padding:2px 10px;transform:rotate(-6deg);opacity:.85}
+
+/* ---------- relations ---------- */
+.rel-map{position:relative;width:min(560px,100%);aspect-ratio:1;margin:0 auto 32px}
+.rel-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rel-map line{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.rel-map line.on{stroke:var(--gold);stroke-dasharray:none}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;transition:.4s var(--ease)}
+.node .av{width:clamp(56px,15vw,78px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--bg2);font-weight:900;font-size:clamp(18px,5vw,24px);transition:.4s}
+.node.center .av{width:clamp(76px,22vw,108px);border-color:var(--gold);color:var(--gold2);box-shadow:0 0 40px rgba(201,169,110,.25);font-family:"Noto Serif JP",serif}
+.node .nm{font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.node.sel .av{border-color:var(--gold);box-shadow:0 0 24px rgba(201,169,110,.35);transform:scale(1.08)}
+.node.dim{opacity:.35}
+.rel-card{min-height:150px;padding:26px 24px;border:1px solid var(--line);background:rgba(13,18,34,.7);backdrop-filter:blur(6px)}
+.rel-card .rc-top{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.rel-card .rc-name{font-size:20px;font-weight:700}
+.rel-card .rc-role{font-size:12px;color:var(--gold);letter-spacing:.15em}
+.rel-card .arrows{display:grid;gap:6px;font-size:13.5px;margin-bottom:14px}
+.rel-card .arrows div{display:flex;gap:10px;color:var(--ink2)}
+.rel-card .arrows b{color:var(--gold2);font-weight:500;min-width:3.2em}
+.rel-card p{font-size:14px;color:var(--ink2);line-height:1.95}
+.rel-empty{color:var(--ink3);font-size:13px;text-align:center;padding-top:44px;letter-spacing:.15em}
+.fade-swap{animation:swap .5s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- quotes ---------- */
+#quotes{text-align:center}
+.q-stage{position:relative;min-height:240px;display:grid;place-items:center;padding:20px 0}
+.q-mark{font-family:var(--latin);font-size:120px;line-height:.5;color:var(--gold);opacity:.25;height:50px}
+.q-text{font-size:clamp(20px,5.2vw,30px);font-weight:500;line-height:1.75;max-width:20em;margin:0 auto}
+.q-text .ch{opacity:0;transition:opacity .4s}
+.q-text .ch.on{opacity:1}
+.q-sit{font-size:12px;color:var(--ink3);letter-spacing:.2em;margin-top:22px;min-height:1.5em}
+.q-nav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}
+.q-nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-family:var(--latin);font-size:18px;transition:.3s}
+.q-nav button:hover{border-color:var(--gold);background:rgba(201,169,110,.08)}
+.q-count{font-family:var(--latin);font-style:italic;color:var(--ink2);min-width:4em}
+
+/* ---------- tmi ---------- */
+.tmi{border-top:1px solid var(--line)}
+.tmi details{border-bottom:1px solid var(--line)}
+.tmi summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 4px;font-size:15.5px;font-weight:500}
+.tmi summary::-webkit-details-marker{display:none}
+.tmi summary .n{font-family:var(--latin);font-style:italic;color:var(--gold);width:1.8em}
+.tmi summary .pm{margin-left:auto;width:12px;height:12px;position:relative;flex:none}
+.tmi summary .pm::before,.tmi summary .pm::after{content:"";position:absolute;top:50%;left:0;width:100%;height:1px;background:var(--gold);transition:.4s var(--ease)}
+.tmi summary .pm::after{transform:rotate(90deg)}
+.tmi details[open] .pm::after{transform:rotate(0)}
+.tmi .ans{padding:0 4px 22px calc(1.8em + 20px);font-size:14px;color:var(--ink2);line-height:2;animation:swap .5s var(--ease)}
+
+/* ---------- ending ---------- */
+#end{text-align:center;padding-bottom:calc(140px + var(--sb))}
+.end-letter{position:relative;max-width:440px;margin:0 auto;padding:44px 32px;background:linear-gradient(170deg,#efe7d4,#ddd1b6);color:#2a2418;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
+.end-letter::before{content:"";position:absolute;inset:8px;border:1px solid rgba(80,60,30,.25);pointer-events:none}
+.end-letter p{font-size:15px;line-height:2.1;text-align:left;font-weight:500}
+.end-letter .sign{text-align:right;margin-top:20px;padding-right:64px;font-family:var(--latin);font-style:italic;font-size:20px}
+.seal{position:absolute;right:-14px;bottom:-22px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4574c,#8e2a22);color:#f6d9c9;display:grid;place-items:center;font-family:"Noto Serif JP",serif;font-weight:900;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.08);transform:scale(2.4) rotate(-30deg);opacity:0;transition:transform .5s cubic-bezier(.5,1.8,.5,1),opacity .2s}
+.end-letter.in .seal{transform:scale(1) rotate(-12deg);opacity:1;transition-delay:.9s}
+.credit{margin-top:80px;font-family:var(--latin);font-size:12px;letter-spacing:.4em;color:var(--ink3)}
+.replay{margin-top:18px;font-size:11px;letter-spacing:.3em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:2px}
+
+/* ---------- nav dots ---------- */
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .6s}
+#dots.show{opacity:1}
+#dots a{display:block;width:6px;height:6px;border-radius:50%;background:var(--ink3);transition:.4s;position:relative}
+#dots a.on{background:var(--gold);box-shadow:0 0 10px var(--gold);transform:scale(1.4)}
+#dots a span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--latin);font-size:11px;letter-spacing:.2em;color:var(--gold2);opacity:0;white-space:nowrap;transition:.3s;pointer-events:none}
+#dots a:hover span{opacity:1}
+@media(max-width:600px){#dots{right:8px;gap:12px}.side-text{display:none}}
+
+/* cursor sparkle (desktop) */
+.spark{position:fixed;width:4px;height:4px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:200;box-shadow:0 0 6px var(--gold);animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================================================================
+     ✏️ 여기만 고치면 내 캐릭터로 바뀌어요!  (아래 DATA 안의 글자만 바꾸기)
+     사진을 넣으려면 이 폴더(oc/)에 char.png 파일을 올리면 자동으로 들어가요.
+     ================================================================ -->
+<script>
+const DATA = {
+  fileNo: "0427",
+  kanji: "白始月",                     // 초상 위에 세로로 들어가는 글자
+  epithet: "달을 줍는 사람",           // 이명 / 별명
+  name: "백시월",
+  latin: "Baek Si-wol",
+  heroQuote: "받을 사람이 없는 편지는 없어요. 아직 못 찾았을 뿐이지.",
+  image: "char.png",                  // 사진 파일 이름 (없으면 기본 그림)
+  colors: ["#0b1020", "#c9a96e", "#ece6d8", "#b5443b"],
+
+  profile: [
+    ["이름", "백시월 (白始月)", "Baek Si-wol"],
+    ["나이", "24세"],
+    ["생일", "10월 31일", "전갈자리"],
+    ["신장", "178cm"],
+    ["소속", "별빛우체국 미반송과 3팀", "회수관 · 입사 3년차"],
+    ["능력", "잔향 열람", "닿지 못한 편지를 쥐면 쓰던 순간의 기억이 보인다"],
+    ["테마곡", "새벽 세 시의 우체통"],
+  ],
+  desc: [
+    "주소가 지워진 편지, 받는 사람이 이미 떠난 편지, <b>끝내 부치지 못한 편지</b>만 모아 배달하는 미반송과의 회수관.",
+    "늘 웃는 얼굴에 말투도 느긋해서 만만해 보이지만, 맡은 편지는 몇 년이 걸리더라도 <b>반드시 주인에게 전한다</b>. 팀 내 배달 성공률 1위.",
+    "단, 본인 앞으로 온 편지는 한 번도 뜯어본 적이 없다.",
+  ],
+
+  stats: [  // [이름, 점수(0~10), 한마디]
+    ["체력", 5, "계단 3층부터 말수가 줄어듦"],
+    ["지능", 7, "주소 외우기 한정 천재"],
+    ["공감", 10, "편지만 읽어도 운다"],
+    ["눈치", 3, "사람 마음은 편지로만 읽힘"],
+    ["행운", 2, "우산 챙긴 날만 맑음"],
+    ["전투", 6, "의외로 세다. 이유는 비밀"],
+  ],
+
+  tags: ["#능글", "#다정공", "#길치", "#편지수집", "#밤산책", "#비밀많음", "#웃는얼굴로_울기"],
+  likes: ["비 갠 뒤의 새벽", "만년필과 파란 잉크", "우체국 고양이 미오", "따뜻한 보리차", "오래된 엽서"],
+  dislikes: ["커피 (마시면 손이 떨림)", "반송 도장", "작별 인사", "번개", "자기 이야기 하기"],
+
+  timeline: [  // [나이, 제목, 내용]  ※ [[ ]] 로 감싼 글자는 검게 가려지고, 누르면 보임
+    ["7세", "바닷가 마을", "할머니와 둘이 살았다. 매일 아침 동네 빨간 우체통에 엄마에게 쓴 편지를 넣었다. 답장은 한 번도 오지 않았다."],
+    ["16세", "되돌아온 편지", "할머니가 돌아가신 날, 할머니가 누군가에게 보냈던 마지막 편지가 '수취인 불명'으로 반송되어 왔다. 그날 처음으로 편지 속 기억이 보였다."],
+    ["19세", "기록 말소", "[[별빛우체국 지하 보관소에 무단 침입. 반송된 편지 4,000여 통을 전부 열람한 뒤 사흘간 의식불명.]] 이 시기의 기록은 상부 지시로 봉인되어 있다.", true],
+    ["21세", "미반송과 입사", "누구도 지원하지 않는 미반송과에 스스로 들어왔다. 면접에서 남긴 말은 단 한 줄. \"찾아야 할 사람이 있어서요.\""],
+    ["현재", "1,204번째 편지", "주인 없는 편지 1,204통을 배달했다. 가방 맨 안쪽에는 아직 뜯지 않은 편지 한 통이 들어 있다."],
+  ],
+
+  relations: [  // 이름, 한 글자, 관계, 시월→상대, 상대→시월, 설명
+    { name:"류하온", short:"溫", role:"3팀 팀장", to:"제일 믿는 사람", from:"제일 손 많이 가는 부하", text:"시월을 미반송과에 받아준 사람. 잔소리를 달고 살지만, 시월이 밤샘 배달을 나가면 사무실 불을 끄지 않고 기다린다." },
+    { name:"미오", short:"猫", role:"우체국 고양이", to:"동료 (진심)", from:"밥 주는 사람 2호", text:"미반송과 사무실에 사는 삼색 고양이. 길을 잃은 시월을 몇 번이나 데리러 왔다. 사실 편지 냄새를 맡을 줄 안다는 소문이 있다." },
+    { name:"서도윤", short:"刃", role:"감찰부 요원", to:"귀찮은 녀석", from:"감시 대상 1호", text:"봉인된 19세 사건을 조사 중인 감찰부 요원. 시월을 의심하면서도, 위기 때마다 이상하게 타이밍 좋게 나타난다." },
+    { name:"???", short:"?", role:"수취인 불명", to:"찾고 있는 사람", from:"—", text:"할머니의 마지막 편지를 받아야 했던 사람. 이름도, 얼굴도, 살아 있는지도 모른다. 시월이 우체국에 있는 단 하나의 이유." },
+  ],
+
+  quotes: [  // [대사, 상황]
+    ["받을 사람이 없는 편지는 없어요.\n아직 못 찾았을 뿐이지.", "첫 배달을 마치고"],
+    ["읽지 않을게요.\n대신 끝까지 들고 갈게요.", "편지를 맡기며 우는 의뢰인에게"],
+    ["오늘도 늦었네요.\n…아, 편지 말고 저요.", "지각한 아침, 팀장에게"],
+    ["작별 인사는 안 해요.\n그거 하면 진짜 끝나는 것 같아서.", "비 오는 옥상에서"],
+  ],
+
+  tmi: [  // [질문, 답]
+    ["우산을 왜 항상 두 개 들고 다녀?", "하나는 내 거, 하나는 빌려줄 거. 근데 정작 본인은 맨날 젖어서 들어온다."],
+    ["글씨체는 어때?", "인쇄한 것처럼 예쁘다. 본인은 \"악필이라서요~\" 라고 말하는 중. 팀장이 몰래 시월이 쓴 메모를 모으고 있다."],
+    ["길치인데 배달은 어떻게 해?", "편지가 길을 알려준다고 한다. 편지가 없으면 회사 화장실도 못 찾는다."],
+    ["가방 속 뜯지 않은 편지는?", "보낸 사람 칸에 적힌 이름은 '백시월'. 본인도 언제 썼는지 기억이 없다."],
+    ["좋아하는 계절은?", "가을. 이름에 '달(月)'이 들어가서 시월에 태어난 줄 알았는데, 생일도 진짜 10월이었다."],
+  ],
+
+  letter: "이 기록을 끝까지 읽어주셔서 고맙습니다.\n언젠가 당신 앞으로 주인 없는 편지가 도착한다면, 그건 아마 제가 길을 조금 헤맨 탓일 거예요.\n늦더라도, 꼭 갈게요.",
+  seal: "月",
+};
+</script>
+
+<canvas id="sky"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div id="bar"></div>
+
+<div id="intro">
+  <div class="log" id="log"></div>
+  <button id="openBtn">OPEN FILE</button>
+  <button class="skip" id="skip">SKIP ›</button>
+</div>
+
+<nav id="dots"></nav>
+
+<main>
+  <section id="hero" data-label="Top">
+    <div class="side-text l">STARLIGHT POST OFFICE · UNDELIVERED DEPT.</div>
+    <div class="side-text r" id="sideR"></div>
+    <div class="hero-in">
+      <div class="file-tag" id="fileTag"></div>
+      <div class="portrait">
+        <div class="frame"></div>
+        <div class="art" id="art"></div>
+      </div>
+      <div class="epithet" id="epithet"></div>
+      <h1 class="name" id="name"></h1>
+      <div class="latin" id="latin"></div>
+      <p class="hero-quote" id="heroQuote"></p>
+    </div>
+    <div class="scroll-cue">SCROLL</div>
+  </section>
+
+  <section id="profile" data-label="Profile">
+    <div class="sec-head rv"><span class="no">01</span><h2>Profile</h2><span class="ko">프로필</span></div>
+    <div class="profile">
+      <dl class="p-table rv d1" id="pTable"></dl>
+      <div class="rv d2">
+        <div class="p-desc" id="pDesc"></div>
+        <div class="palette" id="palette"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="stats" data-label="Status">
+    <div class="sec-head rv"><span class="no">02</span><h2>Status</h2><span class="ko">능력치</span></div>
+    <div class="stats">
+      <svg id="radar" viewBox="-170 -170 340 340" class="rv d1"></svg>
+      <div class="bars rv d2" id="bars"></div>
+    </div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="persona" data-label="Persona">
+    <div class="sec-head rv"><span class="no">03</span><h2>Persona</h2><span class="ko">성격</span></div>
+    <div class="tags rv d1" id="tags"></div>
+    <div class="ld">
+      <div class="ld-box like rv d2"><h3>Like<em>좋아하는 것</em></h3><ul id="likes"></ul></div>
+      <div class="ld-box dis rv d3"><h3>Dislike<em>싫어하는 것</em></h3><ul id="dislikes"></ul></div>
+    </div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="story" data-label="Story">
+    <div class="sec-head rv"><span class="no">04</span><h2>Story</h2><span class="ko">연표</span></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="relation" data-label="Relation">
+    <div class="sec-head rv"><span class="no">05</span><h2>Relation</h2><span class="ko">관계도</span></div>
+    <div class="rel-map rv d1" id="relMap"><svg id="relSvg"></svg></div>
+    <div class="rel-card rv d2" id="relCard"><div class="rel-empty">인물을 눌러 관계를 확인하세요</div></div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="quotes" data-label="Words">
+    <div class="sec-head rv" style="justify-content:center"><span class="no">06</span><h2>Words</h2></div>
+    <div class="q-stage rv d1">
+      <div>
+        <div class="q-mark">“</div>
+        <p class="q-text" id="qText"></p>
+        <div class="q-sit" id="qSit"></div>
+      </div>
+    </div>
+    <div class="q-nav rv d2">
+      <button id="qPrev" aria-label="이전">‹</button>
+      <span class="q-count" id="qCount"></span>
+      <button id="qNext" aria-label="다음">›</button>
+    </div>
+  </section>
+
+  <div class="divider">✦</div>
+
+  <section id="tmiSec" data-label="TMI">
+    <div class="sec-head rv"><span class="no">07</span><h2>T.M.I</h2><span class="ko">사소한 이야기</span></div>
+    <div class="tmi rv d1" id="tmi"></div>
+  </section>
+
+  <section id="end" data-label="Letter">
+    <div class="end-letter rv" id="letter">
+      <p id="letterText"></p>
+      <div class="sign" id="sign"></div>
+      <div class="seal" id="seal"></div>
+    </div>
+    <div class="credit rv">— END OF FILE —</div>
+    <button class="replay" id="replay">처음부터 다시 보기</button>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const D = DATA;
+document.title = `${D.name} — FILE No.${D.fileNo}`;
+
+/* ---------- render ---------- */
+$("#fileTag").textContent = `CLASSIFIED · FILE No.${D.fileNo}`;
+$("#sideR").textContent = `${D.latin.toUpperCase()} · RECORD ${D.fileNo}`;
+$("#epithet").textContent = D.epithet;
+$("#name").innerHTML = [...D.name].map((c, i) => `<span style="animation-delay:${.4 + i * .14}s">${esc(c)}</span>`).join("");
+$("#latin").textContent = D.latin;
+
+const art = $("#art");
+const img = new Image();
+img.onload = () => { art.innerHTML = ""; art.appendChild(img); };
+img.onerror = () => { art.innerHTML = `<div class="moon"></div><div class="kanji">${esc(D.kanji)}</div><div class="hint">char.png 를 올리면 사진이 들어가요</div>`; };
+img.alt = D.name; img.src = D.image;
+
+$("#pTable").innerHTML = D.profile.map(([k, v, s]) => `<div class="p-row"><dt>${esc(k)}</dt><dd>${esc(v)}${s ? `<small>${esc(s)}</small>` : ""}</dd></div>`).join("");
+$("#pDesc").innerHTML = D.desc.map(p => `<p>${p}</p>`).join("");
+$("#palette").innerHTML = D.colors.map(c => `<i style="background:${c}" data-c="${c}"></i>`).join("");
+
+$("#bars").innerHTML = D.stats.map(([n, v, note]) => `<div class="bar-row"><div class="top"><span>${esc(n)}</span><span>${v}</span></div><div class="track"><div class="fill" data-v="${v / 10}"></div></div>${note ? `<div class="note">${esc(note)}</div>` : ""}</div>`).join("");
+
+// radar
+(function () {
+  const R = 120, n = D.stats.length, svg = $("#radar");
+  const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  let h = "";
+  for (let k = 1; k <= 5; k++) h += `<polygon class="grid" points="${D.stats.map((_, i) => pt(i, R * k / 5).join(",")).join(" ")}"/>`;
+  D.stats.forEach((s, i) => {
+    const [x, y] = pt(i, R), [tx, ty] = pt(i, R + 26);
+    h += `<line class="axis" x1="0" y1="0" x2="${x}" y2="${y}"/><text x="${tx}" y="${ty + 4}" text-anchor="middle">${esc(s[0])}</text>`;
+  });
+  h += `<polygon class="area" id="rArea" points="${D.stats.map(() => "0,0").join(" ")}"/>`;
+  D.stats.forEach((_, i) => h += `<circle class="dot" r="3" cx="0" cy="0" id="rd${i}"/>`);
+  svg.innerHTML = h;
+  svg.draw = () => {
+    const t0 = performance.now();
+    (function f(t) {
+      const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      const pts = D.stats.map((s, i) => pt(i, R * s[1] / 10 * e));
+      $("#rArea").setAttribute("points", pts.map(q => q.join(",")).join(" "));
+      pts.forEach((q, i) => { const c = $("#rd" + i); c.setAttribute("cx", q[0]); c.setAttribute("cy", q[1]); });
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  };
+})();
+
+$("#tags").innerHTML = D.tags.map(t => `<span>${esc(t)}</span>`).join("");
+$("#likes").innerHTML = D.likes.map(t => `<li>${esc(t)}</li>`).join("");
+$("#dislikes").innerHTML = D.dislikes.map(t => `<li>${esc(t)}</li>`).join("");
+
+$("#tl").innerHTML = D.timeline.map(([age, title, text, secret]) => {
+  const body = esc(text).replace(/\[\[(.+?)\]\]/g, `<span class="redact"><span class="bk">$1</span></span>`);
+  return `<div class="tl-item rv"><div class="tl-age">${esc(age)}</div><div class="tl-title">${esc(title)}</div><div class="tl-text">${body}${secret ? `<span class="redact-hint">▲ 검은 부분을 눌러 열람</span><span class="stamp">기밀</span>` : ""}</div></div>`;
+}).join("");
+document.querySelectorAll(".redact").forEach(r => r.addEventListener("click", () => r.classList.add("open")));
+
+// relations
+(function () {
+  const map = $("#relMap"), svg = $("#relSvg"), n = D.relations.length;
+  let lines = "";
+  const pos = D.relations.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + (n % 2 ? 0 : Math.PI / n); return [50 + Math.cos(a) * 36, 50 + Math.sin(a) * 36]; });
+  pos.forEach(([x, y], i) => lines += `<line id="ln${i}" x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`);
+  svg.innerHTML = lines;
+  map.insertAdjacentHTML("beforeend", `<div class="node center" style="left:50%;top:50%"><div class="av">${esc(D.kanji[D.kanji.length - 1] || D.name[0])}</div><div class="nm">${esc(D.name)}</div></div>`);
+  D.relations.forEach((r, i) => map.insertAdjacentHTML("beforeend", `<button class="node" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><div class="av">${esc(r.short)}</div><div class="nm">${esc(r.name)}</div></button>`));
+  const nodes = map.querySelectorAll("button.node");
+  nodes.forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.i, r = D.relations[i];
+    nodes.forEach(x => { x.classList.toggle("sel", x === b); x.classList.toggle("dim", x !== b); });
+    svg.querySelectorAll("line").forEach((l, j) => l.classList.toggle("on", j === i));
+    const card = $("#relCard");
+    card.innerHTML = `<div class="fade-swap"><div class="rc-top"><span class="rc-name">${esc(r.name)}</span><span class="rc-role">${esc(r.role)}</span></div><div class="arrows"><div><b>→</b>${esc(r.to)}</div><div><b>←</b>${esc(r.from)}</div></div><p>${esc(r.text)}</p></div>`;
+  }));
+})();
+
+$("#tmi").innerHTML = D.tmi.map(([q, a], i) => `<details><summary><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(q)}<span class="pm"></span></summary><div class="ans">${esc(a)}</div></details>`).join("");
+
+$("#letterText").innerHTML = esc(D.letter).replace(/\n/g, "<br>");
+$("#sign").textContent = "— " + D.name;
+$("#seal").textContent = D.seal;
+
+/* ---------- quotes typing ---------- */
+let qi = 0, qTimer;
+function showQuote(i) {
+  qi = (i + D.quotes.length) % D.quotes.length;
+  const [t, s] = D.quotes[qi], el = $("#qText");
+  clearInterval(qTimer);
+  el.innerHTML = [...t].map(c => c === "\n" ? "<br>" : `<span class="ch">${esc(c)}</span>`).join("");
+  $("#qSit").textContent = "";
+  $("#qCount").textContent = `${qi + 1} / ${D.quotes.length}`;
+  const chs = el.querySelectorAll(".ch"); let k = 0;
+  qTimer = setInterval(() => { if (k < chs.length) chs[k++].classList.add("on"); else { clearInterval(qTimer); $("#qSit").textContent = "— " + s; } }, 55);
+}
+$("#qPrev").onclick = () => showQuote(qi - 1);
+$("#qNext").onclick = () => showQuote(qi + 1);
+
+/* ---------- hero quote typing ---------- */
+function typeHero() {
+  const el = $("#heroQuote"), t = D.heroQuote; let k = 0;
+  el.textContent = "";
+  const iv = setInterval(() => { el.textContent = t.slice(0, ++k); if (k >= t.length) clearInterval(iv); }, 60);
+}
+
+/* ---------- reveal on scroll ---------- */
+let quoteStarted = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add("in"); io.unobserve(el);
+  if (el.id === "radar") setTimeout(() => el.draw(), 300);
+  if (el.id === "bars") el.querySelectorAll(".fill").forEach((f, i) => setTimeout(() => f.style.transform = `scaleX(${f.dataset.v})`, 200 + i * 120));
+  if (el.classList.contains("q-stage") && !quoteStarted) { quoteStarted = true; showQuote(0); }
+}), { threshold: .2, rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* ---------- nav dots & progress ---------- */
+const secs = [...document.querySelectorAll("section[data-label]")];
+$("#dots").innerHTML = secs.map(s => `<a href="#${s.id}"><span>${s.dataset.label}</span></a>`).join("");
+const dots = [...document.querySelectorAll("#dots a")];
+function onScroll() {
+  const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  $("#bar").style.width = (p * 100) + "%";
+  $("#dots").classList.toggle("show", h.scrollTop > innerHeight * .5);
+  let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+  dots.forEach((d, i) => d.classList.toggle("on", i === cur));
+}
+addEventListener("scroll", onScroll, { passive: true });
+
+/* ---------- starfield ---------- */
+(function () {
+  const c = $("#sky"), x = c.getContext("2d"); let W, H, stars = [], shoot = null;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function size() {
+    W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+    const n = Math.round(innerWidth * innerHeight / 5000);
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 * dpr + .2, s: Math.random() * .02 + .005, p: Math.random() * 6.28, d: Math.random() * .15 + .03 }));
+  }
+  size(); addEventListener("resize", size);
+  let sy = 0;
+  function frame() {
+    x.clearRect(0, 0, W, H);
+    const off = scrollY * dpr;
+    for (const s of stars) {
+      s.p += s.s;
+      const a = .35 + Math.sin(s.p) * .35;
+      const y = ((s.y - off * s.d) % H + H) % H;
+      x.globalAlpha = a; x.fillStyle = "#efe2c4";
+      x.beginPath(); x.arc(s.x, y, s.r, 0, 6.283); x.fill();
+    }
+    if (!shoot && Math.random() < .004) shoot = { x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, l: 0 };
+    if (shoot) {
+      shoot.l += 1; const len = 90 * dpr, sx = shoot.x - shoot.l * 9 * dpr, syy = shoot.y + shoot.l * 4.5 * dpr;
+      const g = x.createLinearGradient(sx, syy, sx + len, syy - len / 2);
+      g.addColorStop(0, "rgba(232,211,162,.9)"); g.addColorStop(1, "rgba(232,211,162,0)");
+      x.globalAlpha = Math.max(0, 1 - shoot.l / 40); x.strokeStyle = g; x.lineWidth = 1.2 * dpr;
+      x.beginPath(); x.moveTo(sx, syy); x.lineTo(sx + len, syy - len / 2); x.stroke();
+      if (shoot.l > 40) shoot = null;
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ---------- cursor sparkle (mouse only) ---------- */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  let last = 0;
+  addEventListener("mousemove", e => {
+    const now = performance.now(); if (now - last < 40) return; last = now;
+    const s = document.createElement("div"); s.className = "spark";
+    s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    s.style.setProperty("--dx", (Math.random() - .5) * 30 + "px"); s.style.setProperty("--dy", (Math.random() * 20 + 10) + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 800);
+  });
+}
+
+/* ---------- intro sequence ---------- */
+const lines = [
+  "> STARLIGHT POST OFFICE ARCHIVE",
+  "> 접근 권한 확인 중...",
+  "> 권한 승인 ✓",
+  `> FILE No.${D.fileNo} 검색 완료`,
+  `> 대상: ${D.name}`,
+];
+let introDone = false;
+function runIntro() {
+  const log = $("#log"); let li = 0, ci = 0, out = "";
+  (function step() {
+    if (introDone) return;
+    if (li >= lines.length) { log.innerHTML = esc(out) + '<span class="cur"></span>'; $("#openBtn").classList.add("show"); return; }
+    const L = lines[li];
+    if (ci < L.length) { out += L[ci++]; log.innerHTML = esc(out) + '<span class="cur"></span>'; setTimeout(step, 28 + Math.random() * 30); }
+    else { out += "\n"; li++; ci = 0; setTimeout(step, 320); }
+  })();
+}
+function enter() {
+  if (introDone) return; introDone = true;
+  $("#intro").classList.add("gone");
+  document.body.classList.remove("locked");
+  setTimeout(() => { document.body.classList.add("ready"); typeHero(); }, 500);
+}
+$("#openBtn").onclick = enter;
+$("#skip").onclick = enter;
+$("#replay").onclick = () => {
+  introDone = false; scrollTo({ top: 0, behavior: "instant" });
+  document.body.classList.remove("ready"); document.body.classList.add("locked");
+  $("#openBtn").classList.remove("show"); $("#log").innerHTML = "";
+  $("#intro").classList.remove("gone"); runIntro();
+};
+if (location.hash) { enter(); } else runIntro();
+onScroll();
+</script>
+</body>
+</html>
