@@ -133,7 +133,7 @@ const unlock=()=>{if(unlocked||au.src||busy)return;unlocked=true;try{au.src=SILE
 let waUnl=false;
 const unlockWA=()=>{try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}if(!ctx)return;if(ctx.state!=='running'){const first=!waUnl;waUnl=true;ctx.resume().then(()=>{if(first&&wa.paused&&!waFirst){try{ctx.suspend()}catch(e){}}}).catch(()=>{})}}catch(e){}};
 ['touchend','click'].forEach(t=>document.addEventListener(t,unlockWA,{capture:true}));
-const BUILD='20261116-2253';
+const BUILD='20261212-2030';
 const MAXB=800*1024*1024;
 let work=0,slimOn=false,hold=null,slimT=0;
 const syncOn=()=>el.dev.classList.toggle('on',(!au.paused&&!au.error)||(busy&&want));
@@ -186,7 +186,7 @@ function render(){
 }
 
 // ---- 메모리 재생기 (Web Audio): 영상 재생기가 막힐 때만 사용 ----
-let ctx=null,waFirst=false;try{const t=+localStorage.getItem('mp3wa');if(t&&Date.now()-t<7*864e5)waFirst=true}catch(e){}
+let ctx=null,waFirst=true;
 const waCan=()=>!!(window.AudioContext||window.webkitAudioContext);
 async function waCtx(){
   try{
@@ -829,6 +829,7 @@ function wire(a){
   });
 a.onplay=a.onpause=a.onplaying=()=>{syncOn();if(!au.paused&&/^ERR/.test(el.sp.textContent)&&au.currentTime>0){clearTimeout(ft);el.sp.textContent=M[mode]}try{navigator.mediaSession.playbackState=au.paused?'paused':'playing'}catch(e){}};
 a.ontimeupdate=()=>{
+  if(au!==wa&&au.loop&&String(au.src).slice(0,40)===SILENT.slice(0,40))return;
   const d=au.duration||0;
   if(!au.paused&&au.currentTime>0.3&&/^ERR/.test(el.sp.textContent)){clearTimeout(ft);el.sp.textContent=M[mode]}
   el.fill.style.width=d?au.currentTime/d*100+'%':'0';el.cu.textContent=fmt(au.currentTime);
