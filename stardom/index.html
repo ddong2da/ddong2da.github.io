@@ -68,6 +68,11 @@ b, strong { font-weight: 800; }
   background: linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, .42) 45%, transparent 58%); background-size: 260% 100%; background-position: 130% 0; }
 .pc.shine .pc-in::after { animation: shine 1.4s var(--ease) both; }
 @keyframes shine { from { background-position: 130% 0; } to { background-position: -70% 0; } }
+.pc.has-img .pc-in::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 14, 40, 0), rgba(8, 14, 40, .5)); }
+.pc-xs.has-img .pc-in::before { display: none; }
+.pc-in::after { z-index: 3; }
+.pc-name, .pc-badge { z-index: 2; }
 .pc-name { position: absolute; left: 9px; bottom: 6px; font-family: var(--disp); font-size: 22px; line-height: 1; color: #fff; letter-spacing: .6px;
   text-shadow: 0 1px 10px rgba(5, 10, 40, .35); }
 .pc-name-kr { font-family: var(--kr); font-weight: 900; font-size: 15px; letter-spacing: -.2px; }
@@ -453,6 +458,7 @@ canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
 <body>
 <div id="app"></div>
 <script>
+const PORTRAITS = {"doyun": "img/doyun.jpg?v=b3bae968", "ian": "img/ian.jpg?v=ad69ea6c", "minhyuk": "img/minhyuk.jpg?v=29b57f20", "yuki": "img/yuki.jpg?v=f1f04903"};
 'use strict';
 /* =========================================================
    STARDOM — 보이그룹 제작 시뮬레이션 · DATA
@@ -2580,9 +2586,13 @@ const Art = (() => {
   const EAR = { yuki: 'l', minhyuk: 'r', jun: 'l', haram: 'r' };
   function photoKey(id) { return 'stardom.photo.' + id; }
   function getPhoto(id) { try { return localStorage.getItem(photoKey(id)); } catch (e) { return null; } }
+  function portrait(id) { return (typeof PORTRAITS !== 'undefined' && PORTRAITS[id]) || null; }
+  function hasImg(id) { return !!(getPhoto(id) || portrait(id)); }
   function memberArt(id) {
     const p = getPhoto(id);
     if (p) return `<img src="${p}" alt="" draggable="false">`;
+    const q = portrait(id);
+    if (q) return `<img src="${q}" alt="" draggable="false" decoding="async">`;
     const d = MEMBERS[id];
     return silhouette(d.color, d.hair, { ear: EAR[id] });
   }
@@ -2594,7 +2604,7 @@ const Art = (() => {
   function card(id, opt) {
     opt = opt || {};
     const d = MEMBERS[id];
-    const cls = ['pc', opt.size ? 'pc-' + opt.size : '', opt.cls || ''].join(' ');
+    const cls = ['pc', opt.size ? 'pc-' + opt.size : '', hasImg(id) ? 'has-img' : '', opt.cls || ''].join(' ');
     return `<div class="${cls}" style="--mc:${d.color}" data-id="${id}"><div class="pc-in">${memberArt(id)}<div class="pc-name">${d.en}</div>${opt.badge ? `<div class="pc-badge">${opt.badge}</div>` : ''}</div></div>`;
   }
   function staffCard(key, label) {
@@ -2643,7 +2653,7 @@ const Art = (() => {
       <path d="M60 26l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L60 49.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#fff" fill-opacity=".9"/>
     </svg>`;
   }
-  return { silhouette, memberArt, staffArt, card, staffCard, radar, icon, trophy, mix, getPhoto, photoKey };
+  return { silhouette, memberArt, staffArt, card, staffCard, radar, icon, trophy, mix, getPhoto, photoKey, hasImg };
 })();
 
 'use strict';
