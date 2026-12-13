@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STARDOM 코드 복사</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #0E1018; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; letter-spacing: -.2px; }
+  .box { width: 100%; max-width: 360px; text-align: center; }
+  h1 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+  p { margin: 0 0 24px; font-size: 14.5px; line-height: 1.6; opacity: .72; }
+  button { display: block; width: 100%; height: 56px; margin-top: 10px; border: 0; border-radius: 14px; font: inherit; font-size: 17px; font-weight: 700; }
+  button:active { transform: scale(.98); }
+  button[disabled] { opacity: .4; }
+  #copy { background: #fff; color: #15171F; }
+  #save { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+  #msg { margin-top: 18px; min-height: 22px; font-size: 14.5px; font-weight: 600; color: #9DB2FF; }
+  textarea { position: fixed; left: -9999px; top: 0; width: 10px; height: 10px; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>STARDOM 코드</h1>
+  <p id="info">코드 불러오는 중…</p>
+  <button id="copy" disabled>코드 전체 복사</button>
+  <button id="save" disabled>파일로 저장</button>
+  <div id="msg"></div>
+</div>
+<textarea id="ta" readonly></textarea>
+<script>
+  const $ = id => document.getElementById(id);
+  let code = '';
+  // 미리 받아 둬야 아이폰에서 버튼 한 번에 복사가 된다
+  fetch('index.html', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => {
+      code = t; $('ta').value = t;
+      $('info').textContent = `전부 ${t.length.toLocaleString('ko-KR')}자예요. 버튼 한 번이면 통째로 복사돼요.`;
+      $('copy').disabled = false; $('save').disabled = false;
+    })
+    .catch(() => { $('info').textContent = '코드를 못 불러왔어요. 새로고침해 주세요.'; });
+
+  const done = () => { $('msg').textContent = '복사했어요! 붙일 곳에서 붙여넣기 하면 돼요.'; };
+  function fallbackCopy() {
+    const ta = $('ta');
+    ta.readOnly = false; ta.style.left = '0';
+    ta.focus(); ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.blur(); ta.readOnly = true; ta.style.left = '-9999px';
+    if (ok) done(); else $('msg').textContent = '복사가 안 됐어요. 파일로 저장을 눌러 주세요.';
+  }
+  $('copy').addEventListener('click', () => {
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallbackCopy);
+    else fallbackCopy();
+  });
+  $('save').addEventListener('click', () => {
+    if (!code) return;
+    const file = new File([code], 'STARDOM.html', { type: 'text/html' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(() => { $('msg').textContent = '저장했어요!'; }).catch(() => {});
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = 'STARDOM.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('msg').textContent = '내려받기를 시작했어요.';
+    }
+  });
+</script>
+</body>
+</html>
