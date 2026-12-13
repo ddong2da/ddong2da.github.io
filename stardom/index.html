@@ -242,6 +242,16 @@ b, strong { font-weight: 800; }
 .hud-r2 { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .date-rb { height: 34px; font-size: 16.5px; padding-right: 24px; }
 .date-rb .ic { width: 18px; height: 18px; }
+.snd { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: var(--cobalt);
+  background: linear-gradient(180deg, #fff, #E7ECFF); box-shadow: 0 3px 0 #B5C1EA, 0 5px 10px rgba(70, 90, 190, .14); }
+.snd .ic { width: 19px; height: 19px; stroke-width: 2.2; }
+.snd.off { color: var(--ink3); }
+.snd:active { transform: translateY(2px); box-shadow: 0 1px 0 #B5C1EA; }
+.title-snd { position: absolute; top: calc(var(--st) + 14px); right: 14px; z-index: 4; }
+.title-snd .snd { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4); }
+.title-snd .snd.off { color: rgba(255, 255, 255, .55); }
+.title-foot .now { display: inline-flex; align-items: center; gap: 5px; color: rgba(255, 255, 255, .8); font-weight: 800; margin-bottom: 4px; }
+.title-foot .now .ic { width: 14px; height: 14px; stroke-width: 2.2; }
 .phase-chip { font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 9px; background: linear-gradient(180deg, #fff, #EEF2FF); color: var(--cobalt); box-shadow: 0 2px 0 #C1CCEE; }
 
 /* ---------- 탭 바 ---------- */
@@ -489,11 +499,16 @@ b, strong { font-weight: 800; }
 .scene { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; z-index: 30; display: flex; flex-direction: column; overflow: hidden; opacity: 0; transition: opacity .3s ease; }
 .scene.in { opacity: 1; }
 .scene.dark { background: #0A1033; color: #fff; }
-.sc-night { background: radial-gradient(120% 70% at 80% 0%, #4352B8 0%, rgba(67, 82, 184, 0) 60%), linear-gradient(180deg, #111A4A 0%, #1E2765 55%, #2F3784 100%); }
-.sc-studio { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 58px, rgba(255, 255, 255, .55) 58px 60px), linear-gradient(180deg, #D9E4FB 0%, #BCCCF0 100%); }
-.sc-dorm { background: radial-gradient(90% 60% at 20% 10%, #FFFFFF 0%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #E8E2FF 0%, #CFDCFF 100%); }
-.sc-office { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0) 0 70px, rgba(255, 255, 255, .5) 70px 72px), linear-gradient(180deg, #EAF1FF 0%, #CBD8F6 100%); }
-.sc-stage { background: radial-gradient(40% 60% at 25% 0%, rgba(110, 140, 255, .55), rgba(110, 140, 255, 0) 70%), radial-gradient(40% 60% at 75% 0%, rgba(255, 140, 210, .35), rgba(255, 140, 210, 0) 70%), linear-gradient(180deg, #0B1036 0%, #151C52 100%); }
+/* 장면 배경 사진 (assets/bg) */
+.scene.sc-night { background: linear-gradient(180deg, rgba(6, 10, 36, .3), rgba(6, 10, 36, .05) 40%, rgba(6, 10, 36, .5)), url(img/bg/night.jpg?v=22cd3cad) center / cover no-repeat, #111A4A; }
+.scene.sc-studio { background: linear-gradient(180deg, rgba(20, 30, 80, .16), rgba(20, 30, 80, 0) 40%, rgba(20, 30, 80, .3)), url(img/bg/studio.jpg?v=66d35d19) center / cover no-repeat, #D9E4FB; }
+.scene.sc-dorm { background: linear-gradient(180deg, rgba(30, 18, 10, .2), rgba(30, 18, 10, 0) 40%, rgba(30, 18, 10, .45)), url(img/bg/dorm.jpg?v=ff560234) center / cover no-repeat, #3A2F2A; }
+.scene.sc-office { background: linear-gradient(180deg, rgba(20, 30, 80, .16), rgba(20, 30, 80, 0) 40%, rgba(20, 30, 80, .35)), url(img/bg/office.jpg?v=b339a9ea) center / cover no-repeat, #EAF1FF; }
+.scene.sc-stage { background: linear-gradient(180deg, rgba(8, 10, 36, .35), rgba(8, 10, 36, .1) 40%, rgba(8, 10, 36, .6)), url(img/bg/stage.jpg?v=c8a1b53b) center / cover no-repeat, #0B1036; }
+.scene.sc-moment { background: linear-gradient(180deg, rgba(7, 9, 34, .86), rgba(7, 9, 34, .7) 35%, rgba(7, 9, 34, .9)), url(img/bg/stage.jpg?v=c8a1b53b) center / cover no-repeat, #0B1036; }
+.scene.sc-concert { background: linear-gradient(180deg, rgba(6, 8, 30, .55), rgba(6, 8, 30, .12) 34%, rgba(6, 8, 30, .55) 70%, rgba(6, 8, 30, .92)), url(img/bg/stage.jpg?v=c8a1b53b) center / cover no-repeat, #060A24; }
+.scene.sc-concert canvas.fx { opacity: .55; }
+.scene.sc-eval { background: linear-gradient(180deg, rgba(236, 241, 255, .8), rgba(243, 239, 255, .93) 38%, rgba(243, 239, 255, .97)), url(img/bg/studio.jpg?v=66d35d19) center / cover no-repeat, #EEF2FF; }
 .vn-top { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: calc(var(--st) + 14px) 64px 0; pointer-events: none; }
 .vn-kicker { font-family: var(--disp); font-size: 12.5px; letter-spacing: 2px; color: #fff; background: rgba(16, 27, 77, .6); padding: 1px 10px; border-radius: 6px; }
 .vn-top .rb { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -638,6 +653,7 @@ canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
 <div id="app"></div>
 <script>
 const PORTRAITS = {"doyun": "img/doyun.jpg?v=72c460d1", "haram": "img/haram.jpg?v=1dd0db44", "ian": "img/ian.jpg?v=1561411f", "jun": "img/jun.jpg?v=d624ee87", "minhyuk": "img/minhyuk.jpg?v=6012ad21", "seungwoo": "img/seungwoo.jpg?v=0dcb5768", "sion": "img/sion.jpg?v=e950063e", "taeo": "img/taeo.jpg?v=e7db9577", "yuki": "img/yuki.jpg?v=04ba1b01"};
+const BGS = {"dorm": "img/bg/dorm.jpg?v=ff560234", "night": "img/bg/night.jpg?v=22cd3cad", "office": "img/bg/office.jpg?v=b339a9ea", "stage": "img/bg/stage.jpg?v=c8a1b53b", "studio": "img/bg/studio.jpg?v=66d35d19"};
 'use strict';
 /* =========================================================
    STARDOM — 보이그룹 제작 시뮬레이션 · DATA
@@ -754,20 +770,21 @@ const MEMBERS = {
   },
   taeo: {
     id: 'taeo', name: '강태오', short: '태오', en: 'TAEO', age: 24, from: '강원 춘천', birth: 9,
-    color: '#14A06E', hair: 'spiky', fee: 1500,
+    color: '#14A06E', hair: 'longbang', hairColor: '#D8283C', fee: 1500,
     tag: '前 태권도 국가대표 상비군', role: '아크로바틱 · 분위기 메이커',
-    bio: '고등학교 때 태권도 상비군까지 갔지만 무릎 부상으로 매트를 떠났다. 그 몸으로 지금은 공중제비를 돈다. 숙소 냉장고 관리를 자처했고, 라면 물 조절의 장인이다.',
-    quote: '스물넷 데뷔가 늦었다고요? 태권도는 다섯 살에 시작해서 아직도 해요.',
+    bio: '빨간 덮머에 날티 나는 양아치상이라, 처음 보는 사람은 다 길을 비켜 준다. 고등학교 때 태권도 상비군까지 갔다가 무릎 부상으로 매트를 떠났고, 그 몸으로 지금은 공중제비를 돈다. 말끝마다 센 척하지만 공포 영화는 손가락 사이로 보고, 서운하면 바로 삐진다. 칭찬 한마디면 하루 종일 실실 웃는다.',
+    quote: '뭘 봐요. …저 뽑으시게요? 진짜요? 아, 그럼 진작 말을 하시지.',
     stats: { vocal: 36, dance: 62, rap: 42, visual: 52, charm: 72 },
     pot: { vocal: 0.95, dance: 1.0, rap: 0.95, visual: 0.8, charm: 1.0 },
     trait: { key: 'iron', name: '강철 체력', desc: '체력이 덜 닳는다. 단, 무리하면 옛 부상이 도질 수 있다.' },
     talk: {
-      any: ['대표님 밥 먹었어요? 김치볶음밥 해 놨어요. 막내들 거 빼고 남은 거.',
-        '오늘 백덤블링 열두 번 했어요. 열세 번째는 참았어요. 무릎이 말리더라고요.',
-        '제가 맏형이라 애들 앞에선 안 우는데, 드라마 보면 울어요.'],
-      active: ['아까 팬분이 사람 들어 올리는 거 보여 달래서 매니저님 들었어요.',
-        '음방 대기실 간식은 제가 먼저 맛봐요. 독 검사예요. 맛있었어요.'],
-      tired: ['무릎이 날씨를 먼저 알아요. 오늘은 비 오겠네요.'],
+      any: ['왜요. 뭐요. …그냥 지나가다 들른 거예요. 대표님 보러 온 거 아니거든요.',
+        '어제 애들이 공포 영화 틀었는데 저 하나도 안 무서웠어요. 눈이 좀 피곤해서 감고 있었던 거예요.',
+        '아까 트레이너님이 저 착지 좋대요. 좋대요! …아니 별거 아닌데 그냥 말해 본 거예요.',
+        '대표님 어제 이안이한테만 잘했다고 했죠. 저는요? …아니 서운한 건 아니고요.'],
+      active: ['팬분이 저 무섭게 생겼대서 웃어 드렸더니 더 무서워하셨어요. …저 좀 삐졌어요.',
+        '1위 후보 발표할 때 제 손 떨린 거 아무도 못 봤죠? 못 봤다고 해 주세요.'],
+      tired: ['안 힘들어요. …근데 수고했다고 한 번만 해 주시면 진짜 하나도 안 힘들 것 같아요.'],
     },
   },
   haram: {
@@ -1175,32 +1192,35 @@ const EVENTS = [
     ] },
 
   /* ───────── 강태오 ───────── */
-  { id: 'taeo1', title: '야식 금지령 3일째', member: 'taeo', scene: 'dorm', phase: 'trainee', story: 1, weight: 6,
+  { id: 'taeo1', title: '공포 영화의 밤', member: 'taeo', scene: 'dorm', phase: 'trainee', story: 1, weight: 6,
     when: S => S.week >= 2, due: S => S.week >= 10, pick2: 'other',
     lines: [
-      ['narr', '밤 열두 시, 숙소 주방에서 라면 냄새가 난다. 오실장이 현장을 덮쳤다.'],
-      ['oh', '강태오! 야식 금지라고 했지! 라면을 다섯 개나 끓이면 어떡해!'],
-      ['taeo', '실장님, 이건 라면이 아니라 팀워크예요. 애들 배고프다잖아요.'],
-      ['narr', '식탁에는 {M2:을/를} 비롯한 멤버들이 젓가락을 든 채 얼어 있다.'],
+      ['narr', '밤 열두 시, 숙소 거실. 멤버들이 불을 끄고 공포 영화를 틀었다.'],
+      ['narr', '태오는 맨 뒤 소파에 팔짱을 끼고 앉아 있다. 빨간 앞머리 아래로 눈빛이 사납다.'],
+      ['taeo', '이게 무섭다고? 유치하네. 다들 애기들이야?'],
+      ['narr', '화면에 귀신이 튀어나온 순간, 제일 큰 비명은 맨 뒤에서 터졌다. {M2:이/가} 천천히 고개를 돌린다.'],
+      ['taeo', '…아니 소리가 갑자기 커서 그런 거거든요?! 놀란 거랑 무서운 건 다른 거예요!'],
     ],
     choices: [
-      { t: '“나도 한 젓가락만.”', fx: { chem: 6, all: { stress: -6, trust: 2 } },
-        r: [['narr', '오실장이 한숨을 쉬더니 의자를 끌어왔다. 그날 라면은 일곱 개가 되었다.']] },
-      { t: '“규칙은 규칙이야.”', fx: { chem: -1, all: { stress: 3 }, m: { trust: -2 } },
-        r: [['taeo', '…알겠습니다. 대신 내일 아침은 제가 제일 맛있게 할게요.'], ['narr', '다음 날 아침, 식탁에 계란말이가 산처럼 쌓여 있었다.']] },
+      { t: '“사실 나도 무서워. 옆에 앉아도 돼?”', fx: { chem: 4, m: { trust: 8, stress: -10 } },
+        r: [['taeo', '…대표님이 무섭다니까 옆에 있어 드리는 거예요. 저 때문이 아니라.'], ['narr', '영화가 끝날 때까지 태오는 대표의 소매를 놓지 않았다. 엔딩 크레딧이 올라가자 그제야 손을 슬쩍 뗐다.']] },
+      { t: '“방금 비명 태오 맞지?” 하고 놀린다', fx: { chem: 6, all: { stress: -4 }, m: { trust: -2, stress: 6 } },
+        r: [['taeo', '아 진짜 아니라고요! 됐어요, 안 봐요!'], ['narr', '태오는 다음 날 점심까지 아무하고도 말을 안 했다. 그러다 {M2:이/가} 계란말이가 제일 맛있다고 한마디 하자, 바로 풀려서 두 줄을 더 말았다.']] },
+      { t: '조용히 거실 불을 켜 준다', fx: { m: { trust: 5, stress: -6 }, all: { stress: 2 } },
+        r: [['taeo', '아 왜 켜요! 분위기 깨지게… 아니 뭐, 켜 놓는 것도 나쁘진 않네요.'], ['narr', '그 뒤로 영화가 끝날 때까지 아무도 불을 끄자는 말을 하지 않았다. 태오가 리모컨을 꼭 쥐고 있었으니까.']] },
     ] },
   { id: 'taeo2', title: '착지', member: 'taeo', scene: 'studio', phase: 'any', story: 2, weight: 5,
     when: (S, c) => c.m.story >= 1 && S.week >= 9, due: (S, c) => c.m.story >= 1 && S.week >= 40,
     lines: [
       ['narr', '공중제비 연습 중, 착지하는 순간 태오가 그대로 주저앉는다.'],
-      ['taeo', '괜찮아요, 괜찮아요. 고등학교 때 다친 데예요. 자주 이래요.'],
-      ['narr', '웃고 있지만 이마에 식은땀이 맺혀 있다.'],
+      ['taeo', '아 괜찮다니까요! 이 정도는 아무것도 아니거든요? 고등학교 때 다친 데예요.'],
+      ['narr', '큰소리는 치는데 눈가가 벌써 빨갛다. 무릎을 감싼 손이 떨리고 있다.'],
     ],
     choices: [
       { t: '병원 검사 후 2주 쉬게 한다', sub: '200만원', fx: { money: -200, injure: 2, m: { trust: 10, stamina: 30 } },
-        r: [['taeo', '2주나요…?'], ['narr', '의사는 말했다. 지금 쉬길 잘했어요. 태오는 2주 동안 숙소 요리사가 되었다.']] },
+        r: [['taeo', '병원이요? …주사 맞아요? 아니 안 무서운데, 그냥 물어본 거예요.'], ['narr', '검사 내내 태오는 대표의 손을 꽉 잡고 있었다. 의사가 지금 쉬길 잘했다고 하자, 그제야 참았던 눈물이 뚝 떨어졌다.']] },
       { t: '아크로바틱을 빼고 안무를 바꾼다', fx: { m: { dance: -2, trust: 6, stress: -5 } },
-        r: [['taeo', '제 시그니처인데… 아니에요. 오래 하는 게 더 멋있죠.']] },
+        r: [['taeo', '…그거 제 시그니처인데.'], ['narr', '태오는 하루 종일 입을 삐죽 내밀고 다녔다. 저녁에 대표가 “새 안무도 너 아니면 못 살려”라고 하자, 언제 삐졌냐는 듯 거울 앞으로 뛰어갔다.']] },
       { t: '본인이 괜찮다니 연습을 계속한다', run: 'taeoPush' },
     ] },
   { id: 'taeo3', title: '아이돌 운동회 금메달', member: 'taeo', scene: 'stage', phase: 'active', story: 3, weight: 0, // 아육대에서 발생
@@ -1208,13 +1228,14 @@ const EVENTS = [
     fx: { fame: 6, fansPct: 5 },
     lines: [
       ['narr', '아이돌 운동회 추석 특집. 남자 태권도 품새 결승.'],
-      ['narr', '태오가 매트 위에 선다. 관중석이 조용해진다. 그리고—'],
-      ['narr', '기합 한 번에 경기장이 떠나갈 듯한 함성이 터진다. 금메달.'],
-      ['taeo', '(인터뷰) 다섯 살 때부터 꿈이 국가대표였어요. 오늘은… 우리 팀 국가대표 한 걸로 할게요.'],
+      ['narr', '대기석의 태오가 다리를 달달 떨고 있다. 카메라가 다가오자 바로 무표정을 짓는다.'],
+      ['taeo', '긴장이요? 제가요? 안 하는데요.'],
+      ['narr', '태오가 매트 위에 선다. 관중석이 조용해진다. 기합 한 번에 경기장이 떠나갈 듯한 함성이 터진다. 금메달.'],
+      ['taeo', '(인터뷰) 별거 아니에요. 원래 하던 거라… 야, 야, 다들 울지 마. 나 안 울… 으아앙.'],
     ],
     choices: [
       { t: '“고생했어, 금메달리스트.”', fx: { m: { trust: 10, charm: 3, stress: -8 } },
-        r: [['narr', '그날 밤 실시간 검색어에 태권돌이 올랐다. 태오는 메달을 목에 건 채로 잠들었다.']] },
+        r: [['taeo', '금메달리스트래… 대표님이 금메달리스트래.'], ['narr', '태오는 그 말을 열두 번쯤 따라 하다가 메달을 목에 건 채로 잠들었다. 그날 밤 실시간 검색어에는 ‘양아치상 태권돌 반전 오열’이 올랐다.']] },
     ] },
 
   /* ───────── 문하람 ───────── */
@@ -1309,7 +1330,7 @@ const EVENTS = [
     ] },
 
   /* ───────── 린하오 (id: seungwoo) ───────── */
-  { id: 'seungwoo1', title: '새벽 세 시의 댓글', member: 'seungwoo', scene: 'night', phase: 'trainee', story: 1, weight: 6,
+  { id: 'seungwoo1', title: '새벽 세 시의 댓글', member: 'seungwoo', scene: 'dorm', phase: 'trainee', story: 1, weight: 6,
     when: S => S.week >= 2, due: S => S.week >= 10,
     lines: [
       ['narr', '새벽 세 시. 숙소 거실에 휴대폰 불빛이 켜져 있다. 린하오다.'],
@@ -1569,7 +1590,7 @@ const EVENTS = [
       { t: '멤버들이 응원법 리액션 영상을 찍는다', fx: { chem: 2, all: { trust: 2, stress: -4 } },
         r: [['narr', '리액션 영상에서 멤버들은 자기 이름이 나올 때마다 일어나서 절을 했다. 팬들은 그걸 또 따라 했다.']] },
     ] },
-  { id: 'a_burnout', title: '번아웃', scene: 'night', phase: 'active', weight: 8, pick: 'stressed', once: false, cool: 12,
+  { id: 'a_burnout', title: '번아웃', scene: 'dorm', phase: 'active', weight: 8, pick: 'stressed', once: false, cool: 12,
     when: (S, c) => c.m && c.m.stress >= 85,
     lines: [
       ['narr', '{M:이/가} 숙소 방에서 나오지 않는다. 불도 켜지 않은 채.'],
@@ -1606,7 +1627,7 @@ const EPILOGUE = {
   yuki: ['유키의 한국어는 이제 사극 말투가 아니다. 가끔 일부러 쓴다. 팬들이 좋아하니까.', '유키는 오사카와 서울을 오가며 두 번째 집을 지키고 있다.', '유키는 오사카로 돌아가 댄스 학원을 열었다. 간판 아래에 작게 {G}의 로고가 있다.'],
   minhyuk: ['민혁의 이름은 이제 음원 크레딧 맨 앞에 있다. 관객 열한 명이던 무대는 수만 명이 됐다.', '민혁은 오늘도 훅을 쓴다. 애교는 여전히 계약서에 없다고 우긴다.', '민혁은 프로듀서로 독립했다. 첫 곡 크레딧의 땡스투에는 대표의 이름이 있었다.'],
   sion: ['시온은 이제 무대 위에서 눈을 감지 않는다. 응원봉 불빛을 하나하나 보는 게 좋다고 한다.', '시온의 목소리는 여전히 팀의 첫 소절이다. 떨리는 날도 있지만, 노래는 멈추지 않는다.', '시온은 솔로 보컬리스트로 새 출발했다. 첫 공연은 작은 소극장이었고, 그는 끝까지 관객을 봤다.'],
-  taeo: ['태오는 재계약 날에도 숙소에서 라면을 끓였다. 물 조절은 여전히 완벽했다.', '태오의 무릎은 아직 날씨를 먼저 안다. 그래도 그는 무대에서 계속 날아오른다.', '태오는 태권도 도장을 열었다. 아이들에게 가르치는 첫 동작은 공중제비가 아니라 인사다.'],
+  taeo: ['태오는 재계약서에 도장을 찍고 한참을 들여다봤다. “이거 진짜 계속 같이 하는 거죠? 무르기 없기예요.”', '태오는 여전히 센 척을 한다. 그리고 여전히 칭찬 한마디에 하루 종일 실실 웃는다.', '태오는 태권도 도장을 열었다. 무섭게 생긴 관장님은 아이들이 울면 같이 운다.'],
   haram: ['하람은 드라마와 무대를 오가지만, 생일만큼은 꼭 숙소에서 보낸다. 카메라 없이.', '하람은 이제 그 드라마 걔가 아니라 {G} 하람으로 불린다.', '하람은 연기에 전념하기로 했다. 첫 수상 소감에서 그는 멤버들 이름부터 불렀다.'],
   jun: ['준은 연습실 소파를 치워 달라고 했다. 거기 앉으면 또 잘 것 같아서라고.', '준은 여전히 귀찮다고 말한다. 그리고 여전히 제일 늦게까지 남는다.', '준은 프로게이머 제안을 받아들였다. 닉네임은 Stardom_Jun이다.'],
   seungwoo: ['린하오는 팬레터 상자가 일곱 개가 됐다고 자랑한다. 서바이벌 때 받은 세 상자도 같이 있다.', '린하오는 이제 카메라 빨간 불이 들어오면 먼저 웃는다. 진짜로 웃겨서.', '린하오는 솔로로 다시 무대에 섰다. 첫 무대 의상 안쪽에 합격이라는 글자를 새겼다.'],
@@ -2431,10 +2452,10 @@ const Engine = (() => {
     taeoPush(S, c) {
       if (chance(0.5)) {
         applyFx(S, { injure: 4, m: { trust: -8, stress: 10 } }, c);
-        return [['narr', '사흘 뒤, 태오의 무릎은 결국 버티지 못했다. 4주 동안 연습 금지.'], ['taeo', '…제가 괜찮다고 해서 그래요. 대표님 탓 아니에요.']];
+        return [['narr', '사흘 뒤, 태오의 무릎은 결국 버티지 못했다. 4주 동안 연습 금지.'], ['taeo', '…제가 괜찮다고 해서 그래요. 대표님 탓 아니에요. 아니 안 울어요, 눈에 뭐 들어간 거예요.']];
       }
       applyFx(S, { m: { dance: 3, stress: 8 } }, c);
-      return [['narr', '태오는 무릎에 테이핑을 하고 연습을 끝까지 소화했다. 운이 좋았다. 이번에는.']];
+      return [['narr', '태오는 무릎에 테이핑을 하고 연습을 끝까지 소화했다. 운이 좋았다. 이번에는.'], ['taeo', '봤죠? 저 세다니까요. …근데 잘했다고 한 번만 해 주시면 안 돼요?']];
     },
     seungwooChoose(S, c) {
       if (c.m.trust >= 60) {
@@ -2855,6 +2876,9 @@ const Art = (() => {
     users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.7-3.2 2.8-5 5.5-5s4.8 1.8 5.5 5M16 5.5a3 3 0 0 1 0 6M17.5 14.5c1.6.6 2.6 2.2 3 4.5"/>',
     news: '<path d="M4.5 4.5h12v15h-11a1 1 0 0 1-1-1zM16.5 8.5h3v9.5a1.5 1.5 0 0 1-3 0M7.5 8h6M7.5 11.5h6M7.5 15h4"/>',
     flag: '<path d="M5 21V4M5 4.5h11l-2 4 2 4H5"/>',
+    sound: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+    note: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   };
   const STAT_ICON = { vocal: 'mic', dance: 'shoe', rap: 'rap', visual: 'gem', charm: 'smile' };
   function statIcon(stat, cls) { return `<i class="si si-${stat} ${cls || ''}">${icon(STAT_ICON[stat] || 'star')}</i>`; }
@@ -2938,6 +2962,52 @@ const Art = (() => {
       <circle cx="48" cy="48" r="${r}" fill="none" stroke="url(#${id})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * v / 100).toFixed(1)} ${c.toFixed(1)}"/></svg>
       <div><b>${Math.round(v)}</b><span>${label}</span></div></div>`;
   }
+
+  /* ---------- BGM (직접 만든 노래: Ready, Set, Go! / 응아응) ---------- */
+  const SONG_ID = '5493c803-83cf-446c-8c2b-3b5150c43387';
+  const BGM_SRC = [`https://cdn1.suno.ai/${SONG_ID}.mp3`, `https://cdn2.suno.ai/${SONG_ID}.mp3`, `https://audiopipe.suno.ai/?item_id=${SONG_ID}`];
+  const BGM_KEY = 'stardom.bgm';
+  let bgm = null, bgmIdx = 0, bgmFailed = false, bgmStarted = false;
+  let bgmOn = (() => { try { return localStorage.getItem(BGM_KEY) !== '0'; } catch (e) { return true; } })();
+  function bgmEl() {
+    if (bgm) return bgm;
+    bgm = new Audio();
+    bgm.loop = true; bgm.preload = 'auto'; bgm.volume = 0.6;
+    bgm.addEventListener('error', () => {
+      bgmIdx++;
+      if (bgmIdx < BGM_SRC.length) { bgm.src = BGM_SRC[bgmIdx]; if (bgmOn && bgmStarted) bgm.play().catch(() => {}); }
+      else { bgmFailed = true; updSound(); }
+    });
+    bgm.src = BGM_SRC[0];
+    return bgm;
+  }
+  function bgmPlay() {
+    if (!bgmOn || bgmFailed) return;
+    const a = bgmEl(); bgmStarted = true;
+    const p = a.play(); if (p && p.catch) p.catch(() => { /* 아직 화면을 안 눌렀으면 다음 터치 때 다시 */ });
+  }
+  function bgmPause() { if (bgm) bgm.pause(); }
+  function toggleSound() {
+    bgmOn = !bgmOn;
+    try { localStorage.setItem(BGM_KEY, bgmOn ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (bgmOn) { if (bgmFailed) { bgmFailed = false; bgmIdx = 0; if (bgm) bgm.src = BGM_SRC[0]; } bgmPlay(); } else bgmPause();
+    updSound();
+    if (bgmOn) toast('♪ Ready, Set, Go!');
+  }
+  function sndBtn() { return `<button class="snd ${bgmOn && !bgmFailed ? '' : 'off'}" aria-label="${bgmOn ? '배경음악 끄기' : '배경음악 켜기'}">${I(bgmOn && !bgmFailed ? 'sound' : 'mute')}</button>`; }
+  function updSound() {
+    $$('.snd').forEach(b => { const on = bgmOn && !bgmFailed; b.classList.toggle('off', !on); b.innerHTML = I(on ? 'sound' : 'mute'); b.setAttribute('aria-label', bgmOn ? '배경음악 끄기' : '배경음악 켜기'); });
+  }
+  document.addEventListener('click', e => { if (e.target.closest('.snd')) { e.stopPropagation(); toggleSound(); } }, true);
+  // 휴대폰은 화면을 한 번 눌러야 소리를 낼 수 있어서, 첫 터치 때 음악을 켠다
+  const unlock = () => {
+    if (!bgmOn || bgmFailed) return;
+    const a = bgmEl(); bgmStarted = true;
+    const p = a.play();
+    if (p && p.then) p.then(() => { ['touchend', 'click'].forEach(t => document.removeEventListener(t, unlock, true)); }).catch(() => {});
+  };
+  ['touchend', 'click'].forEach(t => document.addEventListener(t, unlock, true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bgmPause(); else if (bgmStarted) bgmPlay(); });
 
   /* ---------- save ---------- */
   function save() {
@@ -3169,12 +3239,13 @@ const Art = (() => {
     const pos = [{ r: '-14deg', x: '-52px' }, { r: '-5deg', x: '-17px' }, { r: '5deg', x: '18px' }, { r: '14deg', x: '53px' }];
     app.innerHTML = '';
     const scr = el(`<div class="screen title-screen">
+      <div class="title-snd">${sndBtn()}</div>
       <div class="title-fan">${fan.map(id => Art.card(id)).join('')}</div>
       <div class="logo"><div class="logo-kicker">BOY GROUP PRODUCE SIMULATION</div><div class="logo-word">STAR<br>DOM</div><div class="logo-sub">지하 연습실에서 돔까지</div></div>
       <div class="title-actions">
         ${saved ? `<button class="btn btn-gold btn-block" data-a="cont">${saved.ending ? '엔딩 다시 보기' : '이어하기'}<small>${esc(saved.group || saved.agency)} ${saved.ending ? '' : Engine.calText(Math.min(saved.week, END_WEEK))}</small></button>` : ''}
         <button class="btn ${saved ? 'btn-white' : 'btn-gold'} btn-block" data-a="new">새로 시작</button>
-        <div class="title-foot">진행 상황은 이 기기에 자동 저장돼요</div>
+        <div class="title-foot"><span class="now">${I('note')}BGM  Ready, Set, Go! · 응아응</span><br>진행 상황은 이 기기에 자동 저장돼요</div>
       </div></div>`);
     $$('.title-fan .pc', scr).forEach((pc, i) => { pc.style.setProperty('--r', pos[i].r); pc.style.setProperty('--x', pos[i].x); pc.style.animationDelay = (i * 90) + 'ms'; });
     app.appendChild(scr);
@@ -3293,7 +3364,7 @@ const Art = (() => {
           <div class="res">${B('heart', 'pink')}<b>${fmtK(S.fans)}</b></div>
           <div class="res">${B('star', 'amber')}<b>${Math.round(S.fame)}</b></div>
         </div></div>
-      <div class="hud-r2"><span class="rb date-rb">${I('calendar')}${c.y}년차 ${c.m}월 ${c.k}주</span><span class="phase-chip">${Engine.phaseLabel(S)}</span></div>
+      <div class="hud-r2"><span class="rb date-rb">${I('calendar')}${c.y}년차 ${c.m}월 ${c.k}주</span><span class="phase-chip">${Engine.phaseLabel(S)}</span>${sndBtn()}</div>
     </div>`);
   }
   function tabbar() {
@@ -3621,7 +3692,7 @@ const Art = (() => {
   }
   async function playEval(b) {
     const d = b.data;
-    const sc = scene('light');
+    const sc = scene('light sc-eval');
     sc.innerHTML = `<div class="moment"><div><span class="rb pink"><small>EVALUATION</small>${d.month}월 월말평가</span></div><div class="m-title kr" style="margin-top:8px">이번 달 순위</div><div class="m-sub">보컬·댄스 트레이너가 함께 심사했어요.</div>
       <div class="ev-list" style="margin-top:4px">${d.ranks.map((r, i) => `<div class="evrow panel"><div class="medal ${i < 3 ? 'm' + (i + 1) : ''}">${i + 1}</div>${Art.card(r.id, { size: 'xs' })}<div><b>${short(r.id)}</b><p>${esc(r.comment)}</p></div><div class="sc">${r.score.toFixed(1)}</div></div>`).join('')}</div>
       <div class="m-foot nostick"></div></div>`;
@@ -3741,7 +3812,7 @@ const Art = (() => {
   }
   async function playShowcase(b) {
     const d = b.data; const ms = activeMembers(S);
-    const sc = scene('dark sc-stage');
+    const sc = scene('dark sc-moment');
     const rots = ['-4deg', '2deg', '-2deg', '4deg', '-3deg', '3deg'];
     sc.innerHTML = `<canvas class="fx"></canvas><div class="moment" style="position:relative">
       <div><span class="rb gold"><small>DEBUT</small>데뷔 쇼케이스</span></div>
@@ -3769,7 +3840,7 @@ const Art = (() => {
   }
   async function playRelease(b) {
     const d = b.data;
-    const sc = scene('dark sc-stage');
+    const sc = scene('dark sc-moment');
     sc.innerHTML = `<div class="moment"><div><span class="rb pink"><small>RELEASE</small>신보 발매</span></div><div class="m-title kr" style="margin-top:8px">〈${esc(d.title)}〉</div><div class="m-sub">${esc(S.group)} ${esc(d.kind)}, ${CONCEPTS[d.concept].ko} 콘셉트</div>
       <div style="margin:24px auto 8px">${cover(d.concept, d.title, 180)}</div>
       <div class="statline"><div><span>완성도</span><b>${d.Q}</b></div><div><span>초동</span><b>${int(d.fw)}</b></div><div><span>새 팬</span><b>+${int(d.gained)}</b></div></div>
@@ -3780,7 +3851,7 @@ const Art = (() => {
   }
   async function playChart(b) {
     const d = b.data;
-    const sc = scene('dark sc-stage');
+    const sc = scene('dark sc-moment');
     const list = d.list.slice();
     const rows = list.map((x, i) => {
       const gap = i > 0 && x.rank - list[i - 1].rank > 1 ? '<div class="crow gap">…</div>' : '';
@@ -3870,8 +3941,7 @@ const Art = (() => {
   }
   async function playConcert(b) {
     const d = b.data;
-    const sc = scene('dark');
-    sc.style.background = 'radial-gradient(70% 40% at 50% 30%, rgba(77,102,255,.35), rgba(77,102,255,0) 70%), linear-gradient(180deg, #060A24 0%, #0B1036 100%)';
+    const sc = scene('dark sc-concert');
     const sold = Math.round(d.seats * d.sell);
     const ld = S.leader && mem(S, S.leader) ? S.leader : activeMembers(S)[0].id;
     sc.innerHTML = `<canvas class="fx"></canvas><div class="moment" style="position:relative">
@@ -3901,7 +3971,7 @@ const Art = (() => {
   }
   async function playEnding(b, replay) {
     const d = b.data || Engine.endingData(S);
-    const sc = scene('dark sc-stage');
+    const sc = scene('dark sc-moment');
     sc.innerHTML = `<canvas class="fx"></canvas><div class="moment ending" style="position:relative">
       <div><span class="rb gold"><small>ENDING</small>${esc(S.group || S.agency)}의 3년</span></div>
       <div class="m-title" style="margin-top:8px">${esc(d.title)}</div>
@@ -4058,6 +4128,8 @@ const Art = (() => {
   }
 
   /* ---------- 시작 ---------- */
+  // 장면 배경 사진은 타이틀이 뜬 뒤 미리 받아 둔다 (첫 장면에서 빈 화면 안 보이게)
+  setTimeout(() => { try { Object.values(typeof BGS !== 'undefined' ? BGS : {}).forEach(u => { const im = new Image(); im.decoding = 'async'; im.src = u; }); } catch (e) { /* ignore */ } }, 1200);
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
   S = null;
